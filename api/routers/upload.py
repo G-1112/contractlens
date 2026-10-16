@@ -103,7 +103,7 @@ async def upload(
             status_code=415, detail=f"文件内容与 {suffix} 格式不符，可能已损坏或被伪装"
         )
 
-    if contract_type not in ("rent", "labor", "intern", "loan", "guarantee"):
+    if contract_type not in ("rent", "labor", "intern"):
         contract_type = "rent"
 
     file_id = uuid.uuid4().hex

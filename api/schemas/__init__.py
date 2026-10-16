@@ -11,7 +11,7 @@ from pydantic import BaseModel, Field
 
 # 风险等级。规范全项目用中文常量，避免"high/medium/low"字符串混用。
 RiskLevel = Literal["高", "中", "低", "无"]
-ContractType = Literal["rent", "labor", "intern", "loan", "guarantee"]
+ContractType = Literal["rent", "labor", "intern"]
 
 
 # ---------------------------------------------------------------------------
@@ -133,35 +133,3 @@ class ScriptRequest(BaseModel):
 
 class ScriptResult(BaseModel):
     scripts: list[str] = Field(default_factory=list)
-
-
-class ChatSource(BaseModel):
-    """追问回答的引用来源（可追溯到具体条款/法条，对应大赛「可验证」要求）。"""
-
-    kind: str  # clause / regulation / risk
-    ref: str = ""  # 条款序号 或 法规出处
-    text: str = ""
-
-
-class ChatTurn(BaseModel):
-    """追问对话历史一轮（第十九轮，R-CHAT-02 多轮追问）。"""
-
-    q: str
-    a: str
-
-
-class ChatRequest(BaseModel):
-    file_id: str
-    question: str
-    # 多轮上下文：客户端持有并回传最近数轮；服务端只保留最近 3 轮、
-    # 单条截断 500 字，防止提示词膨胀。缺省为空（兼容单轮旧客户端）。
-    history: list[ChatTurn] = Field(default_factory=list)
-
-
-class ChatResponse(BaseModel):
-    answer: str
-    sources: list[ChatSource] = Field(default_factory=list)
-    trace: list[str] = Field(default_factory=list)  # 工具调用轨迹（前端"思考可视化"）
-    mode: str = "mock"  # mock（确定性模板） / llm（模型生成）
-    injection_suspected: bool = False
-    disclaimer: str = "本回答基于合同原文与法规库检索结果生成，不构成法律意见，仅供参考。"

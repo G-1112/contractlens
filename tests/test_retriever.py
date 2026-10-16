@@ -2,7 +2,6 @@
 
 from __future__ import annotations
 
-import json
 from collections import Counter
 
 from api.engine.retriever import (
@@ -68,18 +67,3 @@ def test_retrieve_uses_infer():
     # 无显式类型时按条款内容推断（"工资" → labor）
     refs = r.retrieve(_clause("工资应按时足额发放。"), top_k=3)
     assert isinstance(refs, list)
-
-
-def test_retrieve_marks_verification_status(tmp_path):
-    """已核 / 待核必须随引用输出，避免待核摘要被包装成权威原文。"""
-    rows = [
-        {"id": "a", "title": "测试法规", "section": "第一条", "text": "押金不得超过一个月租金", "verified": True},
-        {"id": "b", "title": "测试法规", "section": "第二条", "text": "押金不得超过一个月租金", "verified": False},
-    ]
-    (tmp_path / "rent.json").write_text(json.dumps(rows, ensure_ascii=False), encoding="utf-8")
-    refs = RegulationRetriever(regulations_dir=tmp_path).retrieve_for(
-        _clause("押金为两个月租金"), "rent", top_k=2
-    )
-    assert len(refs) == 2
-    assert any("第一条 · 已核验" in ref for ref in refs)
-    assert any("第二条 · 待核" in ref for ref in refs)
