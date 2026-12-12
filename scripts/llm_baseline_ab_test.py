@@ -65,7 +65,7 @@ CITED_RE = re.compile(r"《([^》]+)》[^0-9第]*第([一二三四五六七八�
 def extract_citations(text: str) -> list[tuple[str, str]]:
     out: list[tuple[str, str]] = []
     for name, art in CITED_RE.findall(text or ""):
-        out.append((name, "第%s条" % art))
+        out.append((name, f"第{art}条"))
     return out
 
 
@@ -145,13 +145,16 @@ def evaluate(results, labels) -> dict:
             prisk = bool(pred and pred.get("is_risk"))
             grisk = bool(c.get("is_risk"))
             if prisk and grisk:
-                tp += 1; ctp += 1
+                tp += 1
+                ctp += 1
                 if pred.get("level") and c.get("level") and level_matches(pred["level"], c["level"]):
                     level_ok += 1
             elif prisk and not grisk:
-                fp += 1; cfp += 1
+                fp += 1
+                cfp += 1
             elif grisk and not prisk:
-                fn += 1; cfn += 1
+                fn += 1
+                cfn += 1
             if prisk:
                 basis = pred.get("legal_basis") or ""
                 citations.extend(extract_citations(basis))
@@ -170,6 +173,7 @@ async def main() -> None:
     args = ap.parse_args()
 
     from openai import AsyncOpenAI
+
     from api.config import get_settings
     settings = get_settings()
 

@@ -20,13 +20,14 @@ from ..schemas import Clause
 
 
 class _Snippet:
-    __slots__ = ("id", "title", "section", "text", "vector", "norm", "doc_len")
+    __slots__ = ("id", "title", "section", "text", "vector", "norm", "doc_len", "verified")
 
-    def __init__(self, id_: str, title: str, section: str, text: str) -> None:
+    def __init__(self, id_: str, title: str, section: str, text: str, verified: bool = False) -> None:
         self.id = id_
         self.title = title
         self.section = section
         self.text = text
+        self.verified = verified
         self.vector = _bigrams(text)
         self.norm = math.sqrt(sum(v * v for v in self.vector.values())) or 1.0
         self.doc_len = sum(self.vector.values()) or 1
@@ -68,7 +69,7 @@ class RegulationRetriever:
         self._bm25_stats: tuple[int, Counter, float] | None = None
 
     # ------------------------------------------------------------------
-    def load(self, contract_type: str) -> "RegulationRetriever":
+    def load(self, contract_type: str) -> RegulationRetriever:
         """加载某合同类型的法规片段（带跨实例缓存）。
 
         法规是静态资源，但每次分析都会新建 retriever 实例；
@@ -95,6 +96,7 @@ class RegulationRetriever:
                 title=item.get("title", ""),
                 section=item.get("section", ""),
                 text=item.get("text", ""),
+                verified=bool(item.get("verified", False)),
             )
             for i, item in enumerate(data)
         ]
@@ -124,7 +126,7 @@ class RegulationRetriever:
     _BM25_K1 = 1.5
     _BM25_B = 0.75
 
-    def _retrieve_tfidf(self, clause: Clause, snippets: list["_Snippet"], top_k: int) -> list[str]:
+    def _retrieve_tfidf(self, clause: Clause, snippets: list[_Snippet], top_k: int) -> list[str]:
         """纯 Python bigram TF-IDF 检索（默认路径，零依赖、确定性）。
 
         第十五轮（R-RAG-01 检索器对照实验）结论：**维持 TF-IDF**。
@@ -145,7 +147,7 @@ class RegulationRetriever:
         qnorm = math.sqrt(sum(v * v for v in qvec.values())) or 1.0
         qkeys = qvec.keys()
 
-        scored: list[tuple[float, "_Snippet"]] = []
+        scored: list[tuple[float, _Snippet]] = []
         for s in snippets:
             if not (qkeys & s.vector.keys()):
                 continue  # 无共同 bigram → 相似度 0，跳过
@@ -155,7 +157,11 @@ class RegulationRetriever:
 
         scored.sort(key=lambda x: -x[0])
         top = [s for score, s in scored[:top_k] if score > 0.01]
-        return [f"[{s.title} · {s.section}] {s.text}" for s in top]
+        # 核验状态随引用进入 Prompt、风险卡和报告：待核线索不得冒充权威原文。
+        return [
+            f"[{s.title} · {s.section} · {'自动核验' if s.verified else '待核'}] {s.text}"
+            for s in top
+        ]
 
     # ------------------------------------------------------------------
     def _retrieve_chroma(self, clause: Clause, contract_type: str, top_k: int) -> list[str]:

@@ -62,7 +62,7 @@ def strip_html(b: bytes) -> str:
     return t
 
 
-CN_NUM = "[一二三四五六七八九十百零〇]+"
+CN_NUM = "[一二三四五六七八九十千百零〇]+"
 ART_RE = re.compile(rf"第({CN_NUM})条")
 
 
@@ -71,37 +71,22 @@ _CN_DIG = {"零": 0, "〇": 0, "一": 1, "二": 2, "三": 3, "四": 4, "五": 5,
 
 
 def cn_to_int(cn: str) -> int | None:
-    """中文数字 → int（支持 十/百 组合，如 十七/一百二十六/二百零三）。"""
-    if not cn or not re.fullmatch(r"[一二三四五六七八九十百零〇]+", cn):
+    """中文数字 → int，覆盖十/百/千与零占位（如十七、二百零三、一千二百六十）。"""
+    if not cn or not re.fullmatch(r"[一二三四五六七八九十千百零〇]+", cn):
         return None
     cn = cn.replace("〇", "零")
-    if cn == "十":
-        return 10
-    if "百" in cn:
-        bai_parts = cn.split("百")
-        if len(bai_parts) != 2:
-            return None
-        head, tail = bai_parts
-        h = _CN_DIG.get(head, None) if head else 1
-        if h is None or (head and len(head) > 1 and head != "十" and "十" not in head):
-            # 处理「一百二十」式的 head
-            h = _cn_to_int(head) if head else 1
-            if h is None:
-                return None
-        rest = _cn_to_int(tail) if tail else 0
-        if tail and rest is None:
-            return None
-        return h * 100 + (rest or 0)
-    if "十" in cn:
-        a, b = cn.split("十", 1)
-        tens = _CN_DIG.get(a, 1) if a else 1
-        ones = _CN_DIG.get(b, 0) if b else 0
-        if (a and a not in _CN_DIG) or (b and b not in _CN_DIG):
-            return None
-        return tens * 10 + ones
-    if len(cn) == 1 and cn in _CN_DIG:
-        return _CN_DIG[cn]
-    return None
+    total = 0
+    section = 0
+    for ch in cn:
+        if ch in ("百", "千"):
+            section = (section or 1) * (100 if ch == "百" else 1000)
+            total += section
+            section = 0
+        elif ch == "十":
+            section = (section or 1) * 10
+        else:
+            section += _CN_DIG[ch]
+    return total + section
 
 
 def parse_articles(text: str) -> dict[str, str]:

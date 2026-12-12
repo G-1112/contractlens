@@ -9,7 +9,6 @@
 from __future__ import annotations
 
 import argparse
-
 import json
 import sys
 from collections import Counter
@@ -66,7 +65,6 @@ def main() -> None:
                     "text": g["text"][:120],
                 })
     args.out.write_text(json.dumps(rows, ensure_ascii=False, indent=1), encoding="utf-8")
-    from collections import Counter
     print(f"纯规则 FP：{len(rows)} 条（{args.split or 'all'}）")
     c = Counter()
     for r in rows:

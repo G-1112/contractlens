@@ -97,7 +97,7 @@ function render(){
   app.innerHTML = `
   <div class="card">
     <div class="meta">
-      <span class="tag">${x.fn}</span>
+      <span class="tag">${esc(x.fn)}</span>
       <span class="tag">第 ${pos+1} / ${total}</span>
       <span class="tag">条款序号 ${c.index+1}</span>
       ${c.sampled_by ? `<span class="tag">${c.sampled_by === "flagged" ? "系统命中" : "随机抽样"}</span>` : ""}
@@ -105,7 +105,7 @@ function render(){
     <div class="text">${esc(c.text)}</div>
     <div class="judge">
       <b>AI 判定：${c.is_risk ? c.level + "风险" : "无风险"}</b>
-      <div class="why">${esc(c.annotator_note || "（常规条款，未发现明显不利约定）")}${c.risk_type ? " ｜ 类型：" + c.risk_type : ""}</div>
+      <div class="why">${esc(c.annotator_note || "（常规条款，未发现明显不利约定）")}${c.risk_type ? " ｜ 类型：" + esc(c.risk_type) : ""}</div>
     </div>
     <div class="btns">
       ${LV.map(([lv,k,cls]) => `<button class="btn ${cls} ${level===lv?'active':''}" data-lv="${lv}">${lv}<span style="font-size:10px;color:#94a3b8"> ${k}</span></button>`).join("")}
@@ -178,7 +178,7 @@ function exportJson(){
   toast("已导出 labels_reviewed.json");
 }
 function toast(m){ const t=document.getElementById("toast"); t.textContent=m; t.classList.add("show"); clearTimeout(t._h); t._h=setTimeout(()=>t.classList.remove("show"),900); }
-function esc(s){ return (s||"").replace(/[&<>]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"}[c])); }
+function esc(s){ return String(s ?? "").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[c])); }
 render();
 </script>
 </body></html>

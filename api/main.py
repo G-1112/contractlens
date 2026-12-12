@@ -5,15 +5,14 @@
 
 from __future__ import annotations
 
-from pathlib import Path
-
 from fastapi import FastAPI, HTTPException, Request, Response
 from fastapi.exceptions import RequestValidationError
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import FileResponse, JSONResponse
 from fastapi.staticfiles import StaticFiles
 
-from .config import get_settings, ROOT_DIR
+from .config import ROOT_DIR, get_settings
+from .observability import access_log_line, resolve_request_id
 from .routers import analyze, chat, report, sample, script, upload
 
 settings = get_settings()
@@ -98,6 +97,38 @@ async def review_access_guard(request: Request, call_next) -> Response:
             media_type="application/json",
         )
     return await call_next(request)
+
+
+@app.middleware("http")
+async def request_context(request: Request, call_next) -> Response:
+    """最外层请求关联：所有 /api 响应（含门禁 401）都有 X-Request-ID。
+
+    访问日志采用结构化 JSON，path 不含 query；合同正文、访问口令和会话令牌
+    永远不进入该日志。状态 500 也会在异常继续抛出前留下关联记录。
+    """
+    import logging
+    import time
+
+    request_id = resolve_request_id(request.headers.get("x-request-id"))
+    request.state.request_id = request_id
+    started = time.perf_counter()
+    status_code = 500
+    try:
+        response = await call_next(request)
+        status_code = response.status_code
+    finally:
+        duration_ms = (time.perf_counter() - started) * 1000
+        logging.getLogger("contractlens.access").info(
+            access_log_line(
+                request_id=request_id,
+                method=request.method,
+                path=request.url.path,
+                status_code=status_code,
+                duration_ms=duration_ms,
+            )
+        )
+    response.headers["X-Request-ID"] = request_id
+    return response
 
 
 # ---------------------------------------------------------------------------

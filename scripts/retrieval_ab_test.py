@@ -25,12 +25,10 @@ import argparse
 import asyncio
 import json
 import math
-import re
 import sys
 import time
 from collections import Counter
 from pathlib import Path
-from typing import Any
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
@@ -186,6 +184,7 @@ async def main() -> None:
     args = ap.parse_args()
 
     from openai import AsyncOpenAI
+
     from api.config import get_settings
 
     settings = get_settings()

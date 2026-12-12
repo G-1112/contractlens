@@ -101,7 +101,7 @@ async def main() -> None:
         pct = f"{ms / t_e2e * 100:.1f}%" if t_e2e else "—"
         print(f"| {name} | {n_clauses} | {ms} | {per} | {pct} |")
     print()
-    print(f"注：端到端为 mock 模式（无 LLM Key），判定阶段受 asyncio 信号量并发度约束。")
+    print("注：端到端为 mock 模式（无 LLM Key），判定阶段受 asyncio 信号量并发度约束。")
 
 
 if __name__ == "__main__":

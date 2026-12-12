@@ -120,8 +120,8 @@ def main() -> int:
         )
 
     print("\n=== 端到端冒烟结果 ===")
-    print(f"| 用例 | 结果 | 详情 |")
-    print(f"|---|---|---|")
+    print("| 用例 | 结果 | 详情 |")
+    print("|---|---|---|")
     for name, ok, detail in results:
         print(f"| {name} | {'PASS' if ok else 'FAIL'} | {detail} |")
 

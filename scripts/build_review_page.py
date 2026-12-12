@@ -2,7 +2,7 @@
 
 与 build_annotation_page.py 的区别：
   - 显示 AI 预标注的等级与理由（复核场景需要看到判定依据）；
-  - 默认过滤「只看已判风险项」，125 条即可覆盖全部 TP/FP 争议点；
+  - 默认过滤「只看已判风险项」，集中复核 TP/FP 争议点；实际数量由当前 labels.json 计算；
   - 回车=同意，1-4=改判；导出后由 merge_annotations.py 合并，
     并把 annotation.method 记为「AI 预标注 + 人工复核」。
 
@@ -119,7 +119,7 @@ function render(){
   app.innerHTML = `
   <div class="card">
     <div class="meta">
-      <span class="tag">${x.fn}</span>
+      <span class="tag">${esc(x.fn)}</span>
       <span class="tag">第 ${pos+1} / ${total}</span>
       <span class="tag">条款序号 ${c.index+1}</span>
       ${c.sampled_by ? `<span class="tag">${c.sampled_by === "flagged" ? "系统命中" : "随机抽样"}</span>` : ""}
@@ -127,7 +127,7 @@ function render(){
     <div class="text">${esc(c.text)}</div>
     <div class="judge">
       <b>AI 判定：${c.is_risk ? c.level + "风险" : "无风险"}</b>
-      <div class="why">${esc(c.annotator_note || "（常规条款，未发现明显不利约定）")}${c.risk_type ? " ｜ 类型：" + c.risk_type : ""}</div>
+      <div class="why">${esc(c.annotator_note || "（常规条款，未发现明显不利约定）")}${c.risk_type ? " ｜ 类型：" + esc(c.risk_type) : ""}</div>
     </div>
     <div class="btns">
       ${LV.map(([lv,k,cls]) => `<button class="btn ${cls} ${level===lv?'active':''}" data-lv="${lv}">${lv}<span style="font-size:10px;color:#94a3b8"> ${k}</span></button>`).join("")}
@@ -200,18 +200,29 @@ function exportJson(){
   toast("已导出 labels_reviewed.json");
 }
 function toast(m){ const t=document.getElementById("toast"); t.textContent=m; t.classList.add("show"); clearTimeout(t._h); t._h=setTimeout(()=>t.classList.remove("show"),900); }
-function esc(s){ return (s||"").replace(/[&<>]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"}[c])); }
+function esc(s){ return String(s ?? "").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[c])); }
 render();
 </script>
 </body></html>
 """
 
 
+def render(data: dict) -> str:
+    """生成自包含复核页，并阻断合同文本闭合 script 的注入路径。"""
+    payload = json.dumps(data, ensure_ascii=False)
+    payload = (
+        payload.replace("</", "<\\/")
+        .replace("\u2028", "\\u2028")
+        .replace("\u2029", "\\u2029")
+    )
+    return TEMPLATE.replace("__DATA__", payload)
+
+
 def main() -> int:
     data = json.loads(LABELS.read_text(encoding="utf-8"))
     n = sum(len(v["clauses"]) for v in data.values())
     risk = sum(1 for v in data.values() for c in v["clauses"] if c.get("is_risk"))
-    html = TEMPLATE.replace("__DATA__", json.dumps(data, ensure_ascii=False))
+    html = render(data)
     OUT.write_text(html, encoding="utf-8")
     print(f"已生成：{OUT}")
     print(f"条款 {n} 条（其中风险 {risk} 条，默认只复核风险项）")

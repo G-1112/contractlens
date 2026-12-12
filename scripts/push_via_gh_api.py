@@ -16,21 +16,24 @@
   3. 二次校验：gh api commits/main 读回 HEAD sha 与 message。
 
 用法：python scripts/push_via_gh_api.py [--dry-run]
-注意：需 gh CLI 已登录（G-1112）；github.com 网络不可达不影响本脚本。
+注意：需 gh CLI 已登录（账号由 gh auth status 确认）；github.com 网络不可达不影响本脚本。
 """
 
 from __future__ import annotations
 
 import base64
 import json
+import os
+import re
 import subprocess
 import sys
 import time
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-GH = r"C:\Program Files\GitHub CLI\gh.exe"
-REPO = "G-1112/contractlens"
+GH = os.environ.get("GH_CLI", r"C:\Program Files\GitHub CLI\gh.exe")
+# 匿名评审仓库不硬编码账号：优先环境变量，缺省时从本地 origin 动态解析。
+REPO = ""
 BASE = "72661f5"  # 与远端的最近共同祖先（可用 --base <sha> 覆盖为增量基点）
 if "--base" in sys.argv:
     BASE = sys.argv[sys.argv.index("--base") + 1]
@@ -62,7 +65,23 @@ def git(args: str) -> str:
     return r.stdout.strip()
 
 
+def resolve_repo() -> str:
+    """解析 owner/repo，不访问网络，也不在公开源码中写入个人账号。"""
+    configured = os.environ.get("GITHUB_REPOSITORY", "").strip()
+    if configured:
+        if not re.fullmatch(r"[^/\s]+/[^/\s]+", configured):
+            raise SystemExit("GITHUB_REPOSITORY 必须是 owner/repo 格式")
+        return configured
+    remote = git("config --get remote.origin.url")
+    match = re.search(r"github\.com[:/]([^/]+/[^/]+?)(?:\.git)?$", remote)
+    if not match:
+        raise SystemExit("无法从 origin 解析 GitHub 仓库，请设置 GITHUB_REPOSITORY=owner/repo")
+    return match.group(1)
+
+
 def main() -> int:
+    global REPO
+    REPO = resolve_repo()
     dry = "--dry-run" in sys.argv
 
     remote_main = gh(["repos", REPO, "commits", "main"])
@@ -73,7 +92,7 @@ def main() -> int:
 
     # 0) 备份远端 main（幂等：已存在则跳过）
     try:
-        gh(["repos", REPO, "git", "refs", "heads", f"backup/region-20261125"])
+        gh(["repos", REPO, "git", "refs", "heads", "backup/region-20261125"])
         print("备份分支已存在，跳过创建")
     except RuntimeError:
         if not dry:

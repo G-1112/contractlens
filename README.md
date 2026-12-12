@@ -20,7 +20,8 @@
 ```
 contractlens/
 ├── api/                 # FastAPI 后端
-│   ├── main.py          # 入口
+│   ├── main.py          # 入口 + 安全响应头 / 评审门禁 / Request ID
+│   ├── observability.py # 安全 Request ID + 结构化访问日志（不记 query/正文/口令）
 │   ├── pipeline.py      # 编排：解析→检索→规则/LLM→融合→评分
 │   ├── routers/         # upload / analyze(SSE) / script / report
 │   ├── parser/          # pdf/docx 解析 + 条款切分（零 LLM 依赖）
@@ -33,7 +34,7 @@ contractlens/
 │   ├── regulations/     # 法规片段（5 类 × 25~30 条，合计 140 条）
 │   ├── samples/         # 6 份含风险条款的样本合同（含 1 份提示注入攻击样本）
 │   └── evalset/          # 合成标注集 50 份 + labels.json
-├── tests/               # 单元 + 集成测试（收集 222 项，覆盖解析/规则/融合/评分/安全/路由/解析复杂度全链路）
+├── tests/               # 单元 + 集成测试（2026-12-04 实测 261 项，覆盖解析/规则/融合/评分/安全/路由/可观测性/法规完整性）
 ├── scripts/             # 样本生成 / 评测 / 验收脚本（见下）
 ├── docs/                # prompt-log / iteration / RETRO / 技术文档 / 安全设计
 └── pyproject.toml
@@ -66,6 +67,15 @@ contractlens/
 新环境变量：`REVIEW_USERNAME`（登录账号，默认 reviewer）、`REVIEW_SESSION_TTL`（会话秒数，默认 7200）。
 证据链：`docs/iteration/regional_v2/收敛迭代报告.md`、`docs/检索器对照实验.md`、
 `docs/通用大模型对照实验.md`、`docs/可用性验证记录.md`、`docs/prompt-log/`。
+
+## 🏆 国赛修订（2026-12-04）
+
+- **过往获奖更新**：本项目获传智杯第九届 AI 创新应用挑战赛省赛 B 组一等奖；提交口径见 `docs/国赛提交与优化说明.md`。
+- **可观测性补强**：所有 HTTP 响应（含门禁 401）带安全 `X-Request-ID`；访问日志为结构化 JSON，只含方法、路径、状态码、耗时与 Request ID，不记录查询参数、合同正文、访问口令或会话令牌。
+- **法规可信度补强**：依据本地已抓取的 2021 修订版《职业学校学生实习管理规定》权威全文，修正 8 个实习条目的条号、原文与旧口径，并新增法规完整性防回归。当前 140 条中 **49 条自动核验、4 条摘要、0 条不一致、87 条待核**；自动比对不等于人工法律审查，87 条待核仍须如实披露。检索引用继续把“自动核验 / 待核”状态贯穿 Prompt、风险卡与导出报告。
+- **匿名评审清零**：脱敏报告及生成脚本不再回写原始身份值；推送脚本移除硬编码账号并动态解析仓库。`docs/脱敏扫描报告.md` 实测 197 个目标、0 命中。
+- **本轮最终实测**：后端 `261 passed / 0 failed`，全仓 Ruff `All checks passed`；新增人工复核页脚本边界转义、标注一致性校验与中文法条条号解析回归；前端按最新 `package-lock.json` 执行 `npm ci` 后生产构建成功（Vite 6.4.3，640 个模块）。
+- 历史报告中的 222 / 230 等数字均为当轮快照；当前测试数以本节的 2026-12-04 全量回归为准。
 
 ## ⚖️ 两种运行口径的实测差异（务必按口径引用数字）
 
@@ -165,7 +175,7 @@ cd web && npm audit --registry=https://registry.npmjs.org
 
 ```bash
 pytest -q
-# 预期：222 passed（含安全/并发/路由集成回归测试）
+# 2026-12-04 最终复测：261 passed / 0 failed（含安全/并发/路由/Request ID/法规完整性/复核工具/中文法条解析回归）
 ```
 
 ---

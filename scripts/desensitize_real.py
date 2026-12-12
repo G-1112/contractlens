@@ -2,7 +2,7 @@
 
 原则：
   - 只替换**可识别的身份/联系信息**，不动合同条款本身（避免改变语义）；
-  - 每类替换计数并落报告，替换明细写进 docs/真实合同脱敏报告.md；
+  - 每类替换计数并落报告；报告只写类别与数量，绝不回写原始身份值；
   - 姓名不自动替换（易误伤「甲方/乙方/保证人」等角色词），改为列出候选供人工复核。
 
 用法：
@@ -118,13 +118,12 @@ def main() -> int:
     args = ap.parse_args()
 
     files = sorted(CONTRACTS.glob("*.docx"))
-    rows: list[tuple[str, dict[str, int], list[str]]] = []
+    rows: list[tuple[str, dict[str, int]]] = []
     total_by_kind: dict[str, int] = {}
 
     for f in files:
         doc = Document(str(f))
         counts: dict[str, int] = {}
-        samples: list[str] = []
         changed = False
 
         for para in doc.paragraphs:
@@ -136,20 +135,17 @@ def main() -> int:
                 continue
             if args.check:
                 counts_local: dict[str, int] = {}
-                for kind, val in hits:
+                for kind, _val in hits:
                     counts_local[kind] = counts_local.get(kind, 0) + 1
                 for k, v in counts_local.items():
                     counts[k] = counts.get(k, 0) + v
-                samples.extend(f"{kind}:{val[:20]}" for kind, val in hits[:3])
                 continue
 
             new_text, used = desensitize_text(text)
             if new_text != text:
                 changed = True
-                for kind, val in used:
+                for kind, _val in used:
                     counts[kind] = counts.get(kind, 0) + 1
-                    if len(samples) < 5:
-                        samples.append(f"{kind}:{val[:18]}")
                 # 只在单 run 段落下替换，避免破坏复杂格式
                 if len(para.runs) == 1:
                     para.runs[0].text = new_text
@@ -163,7 +159,7 @@ def main() -> int:
         if changed and not args.check:
             doc.save(str(f))
         if counts:
-            rows.append((f.name, counts, samples))
+            rows.append((f.name, counts))
             for k, v in counts.items():
                 total_by_kind[k] = total_by_kind.get(k, 0) + v
 
@@ -184,12 +180,16 @@ def main() -> int:
     if not total_by_kind:
         lines.append("| （无命中） | 0 |")
 
-    lines += ["", "## 逐文件明细", "", "| 文件 | 命中 | 样例（截断） |", "|---|---|---|"]
-    for name, counts, samples in rows:
+    lines += [
+        "", "## 逐文件明细", "",
+        "> 报告仅记录命中类别和数量；原始身份、机构、联系方式及证件字段不写入报告。", "",
+        "| 文件 | 命中 | 报告处置 |", "|---|---|---|",
+    ]
+    for name, counts in rows:
         c = "；".join(f"{k}×{v}" for k, v in counts.items())
-        lines.append(f"| {name} | {c} | {'；'.join(samples)[:80] or '—'} |")
+        lines.append(f"| {name} | {c} | 原值不写入报告；按人工复核清单检查 |")
     if not rows:
-        lines.append("| — | — | — |")
+        lines.append("| — | — | 无命中 |")
 
     lines += [
         "",

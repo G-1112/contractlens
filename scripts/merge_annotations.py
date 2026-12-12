@@ -50,7 +50,11 @@ def main() -> int:
         if fn not in new:
             continue
         a = {c["index"] for c in cur[fn]["clauses"]}
-        b = {c["index"] for c in new[fn]["clauses"]}
+        b_list = [c["index"] for c in new[fn]["clauses"]]
+        b = set(b_list)
+        if len(b_list) != len(b):
+            problems.append(f"{fn}: 条款索引重复，请重新导出原始复核结果")
+            continue
         if a != b:
             problems.append(f"{fn}: 条款索引不一致（缺 {sorted(a-b)[:5]}，多 {sorted(b-a)[:5]}）")
             continue
@@ -58,20 +62,21 @@ def main() -> int:
         for c in new[fn]["clauses"]:
             total += 1
             lv = c.get("level")
-            if c.get("is_risk") is None:
-                problems.append(f"{fn} 第{c['index']}条: 未标注")
+            risk = c.get("is_risk")
+            if type(risk) is not bool:
+                problems.append(f"{fn} 第{c['index']}条: is_risk 必须是布尔值")
                 continue
             if lv not in VALID_LEVELS:
                 problems.append(f"{fn} 第{c['index']}条: level 非法 {lv!r}")
                 continue
-            if c["is_risk"] and not c.get("risk_type"):
+            if risk != (lv != "无"):
+                problems.append(f"{fn} 第{c['index']}条: is_risk={risk} 与 level={lv} 矛盾")
+                continue
+            if risk and not c.get("risk_type"):
                 problems.append(f"{fn} 第{c['index']}条: 判为风险但缺 risk_type")
                 continue
-            if not c["is_risk"] and lv != "无":
-                problems.append(f"{fn} 第{c['index']}条: 非风险却标了 {lv}")
-                continue
             n_ok += 1
-            filled += n_ok - (n_ok - 1)  # 每条 +1
+            filled += 1
         per[fn] = (n_ok, len(new[fn]["clauses"]))
 
     print(f"待合并：{len(new)} 份合同 / {total} 条条款，通过校验 {filled} 条")
