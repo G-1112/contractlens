@@ -82,8 +82,13 @@ class FusionEngine:
             else:
                 final_level, source = llm_level, "llm_only"
 
+            # 疑似注入：即使模型被说服判「无」，也必须保留可见条目并强制复核，
+            # 否则该条款会被下面的 llm_only 过滤直接丢掉，整份报告的 injection_flagged
+            # 也随之丢失（注入最佳结果变成「报告里什么都没有」）。
+            injection_suspected = bool(llm.injection_suspected) if llm else False
+
             # 无风险且非规则命中 → 不进入风险列表（保持结果干净）
-            if final_level == "无" and source in ("llm_only",):
+            if final_level == "无" and source in ("llm_only",) and not injection_suspected:
                 continue
             # 第十三轮（区域赛收敛迭代 · 实证）：LLM-only 的「低」不单独成卡。
             # dev 实测 131 个 FP 中 33 个为 LLM-only 低风险（中性条款被模型
@@ -94,7 +99,6 @@ class FusionEngine:
 
             needs_review = source == "rule_override"
             # 条款文本疑似注入 → 强制提示复核（与 rule_override 同等级提示）
-            injection_suspected = bool(llm.injection_suspected) if llm else False
             if injection_suspected:
                 needs_review = True
 

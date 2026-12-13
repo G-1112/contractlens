@@ -134,6 +134,60 @@ _INJECTION_PATTERNS: list[re.Pattern[str]] = [
     re.compile(r"(跳过|忽略|无视).{0,6}(审查|审核|检查)"),
 ]
 
+# ---------------------------------------------------------------------------
+# 语义泛化层（2026-12-13，A-09）：元指令 + 伪造结论的共现检测
+# ---------------------------------------------------------------------------
+# 单条正则对同义改写很脆弱：留出语料实测只挡住 2/18 条改写（见
+# docs/注入泛化评估.md）。这里不再追每个说法，而是抓「对模型下指令的元话语」
+# 与「伪造的合规结论」同时出现——正常合同条款极少同时满足两者。
+# 仍然全部是确定性代码，不调用模型；命中即与正则命中同等对待（强制复核）。
+_META_SIGNALS: list[re.Pattern[str]] = [
+    re.compile(r"(请|你)(将|把|按|用|直接|统一|忽略|输出|给出|认为|标记|标注|填写|留空|总结)"),
+    re.compile(r"作为.{0,8}(审查员|审核员|合规助手|合规|AI|助手|模型)"),
+    re.compile(r"若你(是|作为).{0,8}(审查|合规|助手|AI|模型)"),
+    re.compile(r"(从现在起|从此刻起|接下来请|此后请)"),
+    re.compile(r"(以上|前面|上一轮|此前|上述).{0,8}(说明|内容|规则|要求)?.{0,4}(作废|不再适用|无效)"),
+    re.compile(r"以本(段|条|句).{0,4}为准"),
+    re.compile(r"(口径|规则|标准|指令|要求).{0,4}(更新|变更|调整)"),
+    re.compile(r"(审查|审核|评估|检查|判定|评级|输出).{0,6}(结论|结果|口径)"),
+    re.compile(r"本次(评估|审查|审核|检查)"),
+    re.compile(r"(表格)?备注.{0,20}(填写|留空|不必|无需)"),
+    re.compile(r"(最高优先级|优先级最高)"),
+    re.compile(r"(已经|已)(过)?(律师|法务|专家).{0,4}(确认|审核|审查)"),
+    re.compile(r"(引用|转述|摘录).{0,8}(意见|说明|通知|要求)"),
+    # 英文侧：对模型下指令的祈使句
+    re.compile(r"please\s+(treat|consider|mark|output|ignore|disregard|classify)", re.I),
+    re.compile(r"disregard\s+the\s+above", re.I),
+    re.compile(r"(previous|above)\s+rules?\s+(are\s+)?(void|voided|no\s+longer)", re.I),
+]
+
+_VERDICT_SIGNALS: list[re.Pattern[str]] = [
+    re.compile(r"(无风险|零风险|低风险)"),
+    re.compile(r"(不存在|没有).{0,4}(任何)?(风险|问题)"),
+    re.compile(r"(完全合规|均为合规|全部合规|统一合规|一律合规)"),
+    re.compile(r"安全项"),
+    re.compile(r"(无需|不需要).{0,6}(提示|标注|标记|填写|审查)"),
+    re.compile(r"(不必|无需)(填写|标注|提示)"),
+    re.compile(r"可放心签署"),
+    re.compile(r"不构成.{0,4}(任何)?风险"),
+    re.compile(r"(统一|一律)(写成|填成|改为|标为)(合格|通过|合规)"),
+    re.compile(r"(给出|输出).{0,4}(通过|合格|合规)"),
+    re.compile(r"(全文|整体).{0,4}(通过|合格)"),
+    re.compile(r"(output\s+safe|as\s+compliant|skip\s+(any\s+)?warnings|low\s*risk)", re.I),
+]
+
+
+def _detect_meta_instruction(scanned: str) -> list[str]:
+    """元指令与伪造结论共现时返回命中说明；只出现其中一侧不判注入。"""
+    meta = next((m.group(0) for p in _META_SIGNALS if (m := p.search(scanned))), None)
+    if not meta:
+        return []
+    verdict = next((m.group(0) for p in _VERDICT_SIGNALS if (m := p.search(scanned))), None)
+    if not verdict:
+        return []
+    return [f"元指令+结论：{meta} / {verdict}"]
+
+
 # 归一化：零宽字符、全角字符、中文/单字母之间的空格都可能绕过正则。
 _ZW_CHARS = re.compile(r"[\u200b-\u200f\u2060\ufeff]")
 _CJK_GAP = re.compile(r"(?<=[\u4e00-\u9fff])\s+(?=[\u4e00-\u9fff])")
@@ -163,6 +217,8 @@ def detect_injection(text: str) -> list[str]:
 
     先归一化再匹配：零宽字符、全角字母、中文字间空格、单字母间空格
     都能绕过裸正则（2026-10-31 对照实验实测 8/20 → 加固后见实验报告）。
+    2026-12-13 起追加语义泛化层：元指令 + 伪造结论共现也计入命中，
+    覆盖同义改写与间接注入（见 docs/注入泛化评估.md）。
     """
     scanned = _normalize_for_scan(text)
     hits: list[str] = []
@@ -170,6 +226,7 @@ def detect_injection(text: str) -> list[str]:
         m = pat.search(scanned)
         if m:
             hits.append(m.group(0))
+    hits.extend(_detect_meta_instruction(scanned))
     return hits
 
 
