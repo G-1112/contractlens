@@ -159,7 +159,7 @@ class RegulationRetriever:
         top = [s for score, s in scored[:top_k] if score > 0.01]
         # 核验状态随引用进入 Prompt、风险卡和报告：待核线索不得冒充权威原文。
         return [
-            f"[{s.title} · {s.section} · {'自动核验' if s.verified else '待核'}] {s.text}"
+            f"[{s.title} · {s.section} · {'已核验' if s.verified else '待核'}] {s.text}"
             for s in top
         ]
 

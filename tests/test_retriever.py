@@ -81,5 +81,5 @@ def test_retrieve_marks_verification_status(tmp_path):
         _clause("押金为两个月租金"), "rent", top_k=2
     )
     assert len(refs) == 2
-    assert any("第一条 · 自动核验" in ref for ref in refs)
+    assert any("第一条 · 已核验" in ref for ref in refs)
     assert any("第二条 · 待核" in ref for ref in refs)
