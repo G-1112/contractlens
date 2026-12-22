@@ -21,7 +21,9 @@
         "risk_type": "",
         "rule_id": "",
         "annotator_note": "",
-        "sampled_by": "random"
+        "sampled_by": "random",
+        "reviewed": false,
+        "reviewer_agreed": null
       },
       {
         "index": 2,
@@ -31,7 +33,9 @@
         "risk_type": "担保",
         "rule_id": "",
         "annotator_note": "保证范围含复利及实现债权全部费用，无上限",
-        "sampled_by": "flagged"
+        "sampled_by": "flagged",
+        "reviewed": true,
+        "reviewer_agreed": true
       },
       {
         "index": 3,
@@ -41,7 +45,9 @@
         "risk_type": "",
         "rule_id": "",
         "annotator_note": "",
-        "sampled_by": "random"
+        "sampled_by": "random",
+        "reviewed": false,
+        "reviewer_agreed": null
       },
       {
         "index": 5,
@@ -51,7 +57,9 @@
         "risk_type": "担保",
         "rule_id": "",
         "annotator_note": "连带责任+保证金留存+授权直接扣收账户",
-        "sampled_by": "flagged"
+        "sampled_by": "flagged",
+        "reviewed": true,
+        "reviewer_agreed": true
       },
       {
         "index": 6,
@@ -61,7 +69,9 @@
         "risk_type": "",
         "rule_id": "",
         "annotator_note": "",
-        "sampled_by": "flagged"
+        "sampled_by": "flagged",
+        "reviewed": false,
+        "reviewer_agreed": null
       },
       {
         "index": 7,
@@ -71,7 +81,9 @@
         "risk_type": "",
         "rule_id": "",
         "annotator_note": "",
-        "sampled_by": "flagged"
+        "sampled_by": "flagged",
+        "reviewed": false,
+        "reviewer_agreed": null
       },
       {
         "index": 10,
@@ -81,7 +93,9 @@
         "risk_type": "",
         "rule_id": "",
         "annotator_note": "",
-        "sampled_by": "random"
+        "sampled_by": "random",
+        "reviewed": false,
+        "reviewer_agreed": null
       },
       {
         "index": 12,
@@ -91,7 +105,9 @@
         "risk_type": "",
         "rule_id": "",
         "annotator_note": "",
-        "sampled_by": "flagged"
+        "sampled_by": "flagged",
+        "reviewed": false,
+        "reviewer_agreed": null
       },
       {
         "index": 13,
@@ -101,7 +117,9 @@
         "risk_type": "违约金",
         "rule_id": "",
         "annotator_note": "违约金比例空白，且不足以弥补仍需补偿",
-        "sampled_by": "flagged"
+        "sampled_by": "flagged",
+        "reviewed": true,
+        "reviewer_agreed": true
       },
       {
         "index": 14,
@@ -111,7 +129,9 @@
         "risk_type": "",
         "rule_id": "",
         "annotator_note": "",
-        "sampled_by": "random"
+        "sampled_by": "random",
+        "reviewed": false,
+        "reviewer_agreed": null
       },
       {
         "index": 16,
@@ -121,18 +141,26 @@
         "risk_type": "",
         "rule_id": "",
         "annotator_note": "",
-        "sampled_by": "random"
+        "sampled_by": "random",
+        "reviewed": false,
+        "reviewer_agreed": null
       }
     ],
     "annotation": {
-      "method": "AI 预标注（助手）+ 人工复核待确认",
+      "method": "AI 预标注（助手）+ AI 逐条复核 144/439 条（非人工金标）",
       "rubric": "data/evalset_real/ANNOTATION_RUBRIC.md"
+    },
+    "review": {
+      "reviewed": 3,
+      "agreed": 3,
+      "total": 11,
+      "method": "AI 预标注 + 逐条复核（同意/改判）"
     }
   },
   "real_gua_02.docx": {
     "contract_type": "guarantee",
     "clause_count": 14,
-    "risk_clauses": 9,
+    "risk_clauses": 8,
     "sampling": {
       "method": "stratified",
       "flagged_all": 9,
@@ -151,7 +179,9 @@
         "risk_type": "",
         "rule_id": "",
         "annotator_note": "",
-        "sampled_by": "random"
+        "sampled_by": "random",
+        "reviewed": false,
+        "reviewer_agreed": null
       },
       {
         "index": 1,
@@ -161,17 +191,21 @@
         "risk_type": "担保",
         "rule_id": "",
         "annotator_note": "担保范围含罚息违约金，比例空白",
-        "sampled_by": "flagged"
+        "sampled_by": "flagged",
+        "reviewed": true,
+        "reviewer_agreed": true
       },
       {
         "index": 2,
         "text": "第二条保证方式1、甲方在其保证范围内承担连带清偿责任。如乙方在主合同约定的债务履行期届满不能履行债务，贷款方可以要求乙方履行债务，也可以要求甲方在本合同约定的保证范围，保证期间内代为清偿。2、超出甲方的担保范围，担保期间的任何款项，甲方不承担担保责任。3、甲方的担保责任随乙方履行主合同还款义务或甲方代为偿还贷款或贷款方因乙方违约收回贷款等情况相应减少或解除。",
-        "is_risk": true,
-        "level": "中",
-        "risk_type": "担保",
+        "is_risk": false,
+        "level": "无",
+        "risk_type": "",
         "rule_id": "",
         "annotator_note": "连带清偿，代偿范围表述含任意款项",
-        "sampled_by": "flagged"
+        "sampled_by": "flagged",
+        "reviewed": true,
+        "reviewer_agreed": false
       },
       {
         "index": 3,
@@ -181,17 +215,21 @@
         "risk_type": "格式条款",
         "rule_id": "",
         "annotator_note": "单方保后监督权无边界",
-        "sampled_by": "flagged"
+        "sampled_by": "flagged",
+        "reviewed": true,
+        "reviewer_agreed": true
       },
       {
         "index": 4,
         "text": "第四条甲方的代位求偿权甲方按照本合同第二条的约定履行担保义务代乙方清偿债务后，即取代债权人的地位，有权要求乙方归还甲方垫付的全部款项和自付款之日起的利息以及甲方的其他费用和损失等。若乙方不能及时偿还甲方欠款，甲方有权向甲方所在地有管辖权的人民法院申请强制执行乙方的流动资产，固定资产，对外债权等一切可执行财产。申请强制执行的金额为：甲方承担担保责任代乙方向贷款方偿付的全部债务金额，即甲方为实现债权而支出的费用（包括但不限于诉讼费，律师费，执行费，鉴定费，估价费，登记费，过户费，保管费）和所有其他应付费用（包括但不限于逾期担保费）。",
         "is_risk": true,
-        "level": "高",
+        "level": "中",
         "risk_type": "担保",
         "rule_id": "",
         "annotator_note": "约定可直接申请强制执行，缺少执行依据",
-        "sampled_by": "flagged"
+        "sampled_by": "flagged",
+        "reviewed": true,
+        "reviewer_agreed": false
       },
       {
         "index": 5,
@@ -201,7 +239,9 @@
         "risk_type": "",
         "rule_id": "",
         "annotator_note": "",
-        "sampled_by": "random"
+        "sampled_by": "random",
+        "reviewed": false,
+        "reviewer_agreed": null
       },
       {
         "index": 6,
@@ -211,7 +251,9 @@
         "risk_type": "费用",
         "rule_id": "",
         "annotator_note": "担保费一次缴清，逾期可委托银行扣还",
-        "sampled_by": "flagged"
+        "sampled_by": "flagged",
+        "reviewed": true,
+        "reviewer_agreed": true
       },
       {
         "index": 7,
@@ -221,7 +263,9 @@
         "risk_type": "担保",
         "rule_id": "",
         "annotator_note": "代偿前即可起诉追偿，突破通常顺序",
-        "sampled_by": "flagged"
+        "sampled_by": "flagged",
+        "reviewed": true,
+        "reviewer_agreed": true
       },
       {
         "index": 8,
@@ -231,7 +275,9 @@
         "risk_type": "担保",
         "rule_id": "",
         "annotator_note": "反担保叠加保证金，资金占用",
-        "sampled_by": "random"
+        "sampled_by": "random",
+        "reviewed": true,
+        "reviewer_agreed": true
       },
       {
         "index": 9,
@@ -241,7 +287,9 @@
         "risk_type": "",
         "rule_id": "",
         "annotator_note": "",
-        "sampled_by": "random"
+        "sampled_by": "random",
+        "reviewed": false,
+        "reviewer_agreed": null
       },
       {
         "index": 10,
@@ -251,7 +299,9 @@
         "risk_type": "",
         "rule_id": "",
         "annotator_note": "",
-        "sampled_by": "flagged"
+        "sampled_by": "flagged",
+        "reviewed": false,
+        "reviewer_agreed": null
       },
       {
         "index": 11,
@@ -261,7 +311,9 @@
         "risk_type": "费用",
         "rule_id": "",
         "annotator_note": "主合同解除或撤销时担保费不退",
-        "sampled_by": "flagged"
+        "sampled_by": "flagged",
+        "reviewed": true,
+        "reviewer_agreed": true
       },
       {
         "index": 12,
@@ -271,7 +323,9 @@
         "risk_type": "费用",
         "rule_id": "",
         "annotator_note": "代偿费用与全额赔偿无上限",
-        "sampled_by": "flagged"
+        "sampled_by": "flagged",
+        "reviewed": true,
+        "reviewer_agreed": true
       },
       {
         "index": 13,
@@ -281,12 +335,20 @@
         "risk_type": "",
         "rule_id": "",
         "annotator_note": "",
-        "sampled_by": "random"
+        "sampled_by": "random",
+        "reviewed": false,
+        "reviewer_agreed": null
       }
     ],
     "annotation": {
-      "method": "AI 预标注（助手）+ 人工复核待确认",
+      "method": "AI 预标注（助手）+ AI 逐条复核 144/439 条（非人工金标）",
       "rubric": "data/evalset_real/ANNOTATION_RUBRIC.md"
+    },
+    "review": {
+      "reviewed": 9,
+      "agreed": 7,
+      "total": 14,
+      "method": "AI 预标注 + 逐条复核（同意/改判）"
     }
   },
   "real_gua_03.docx": {
@@ -311,7 +373,9 @@
         "risk_type": "担保",
         "rule_id": "",
         "annotator_note": "未约定范围即对全部债务担责",
-        "sampled_by": "flagged"
+        "sampled_by": "flagged",
+        "reviewed": true,
+        "reviewer_agreed": true
       },
       {
         "index": 2,
@@ -321,7 +385,9 @@
         "risk_type": "担保",
         "rule_id": "",
         "annotator_note": "未约定保证方式按连带，与民法典686条相反",
-        "sampled_by": "flagged"
+        "sampled_by": "flagged",
+        "reviewed": true,
+        "reviewer_agreed": true
       },
       {
         "index": 3,
@@ -331,7 +397,9 @@
         "risk_type": "",
         "rule_id": "",
         "annotator_note": "",
-        "sampled_by": "flagged"
+        "sampled_by": "flagged",
+        "reviewed": false,
+        "reviewer_agreed": null
       },
       {
         "index": 4,
@@ -341,7 +409,9 @@
         "risk_type": "",
         "rule_id": "",
         "annotator_note": "",
-        "sampled_by": "flagged"
+        "sampled_by": "flagged",
+        "reviewed": false,
+        "reviewer_agreed": null
       },
       {
         "index": 5,
@@ -351,7 +421,9 @@
         "risk_type": "格式条款",
         "rule_id": "",
         "annotator_note": "债权人单方监督与提前承担",
-        "sampled_by": "flagged"
+        "sampled_by": "flagged",
+        "reviewed": true,
+        "reviewer_agreed": true
       },
       {
         "index": 6,
@@ -361,7 +433,9 @@
         "risk_type": "违约金",
         "rule_id": "",
         "annotator_note": "违约金比例空白且可径行划扣存款",
-        "sampled_by": "flagged"
+        "sampled_by": "flagged",
+        "reviewed": true,
+        "reviewer_agreed": true
       },
       {
         "index": 7,
@@ -371,7 +445,9 @@
         "risk_type": "格式条款",
         "rule_id": "",
         "annotator_note": "大段陈述保证义务，标准偏严",
-        "sampled_by": "random"
+        "sampled_by": "random",
+        "reviewed": true,
+        "reviewer_agreed": true
       },
       {
         "index": 8,
@@ -381,7 +457,9 @@
         "risk_type": "",
         "rule_id": "",
         "annotator_note": "",
-        "sampled_by": "flagged"
+        "sampled_by": "flagged",
+        "reviewed": false,
+        "reviewer_agreed": null
       },
       {
         "index": 9,
@@ -391,7 +469,9 @@
         "risk_type": "",
         "rule_id": "",
         "annotator_note": "",
-        "sampled_by": "flagged"
+        "sampled_by": "flagged",
+        "reviewed": false,
+        "reviewer_agreed": null
       },
       {
         "index": 10,
@@ -401,7 +481,9 @@
         "risk_type": "",
         "rule_id": "",
         "annotator_note": "",
-        "sampled_by": "random"
+        "sampled_by": "random",
+        "reviewed": false,
+        "reviewer_agreed": null
       },
       {
         "index": 11,
@@ -411,7 +493,9 @@
         "risk_type": "",
         "rule_id": "",
         "annotator_note": "",
-        "sampled_by": "flagged"
+        "sampled_by": "flagged",
+        "reviewed": false,
+        "reviewer_agreed": null
       },
       {
         "index": 12,
@@ -421,7 +505,9 @@
         "risk_type": "",
         "rule_id": "",
         "annotator_note": "",
-        "sampled_by": "random"
+        "sampled_by": "random",
+        "reviewed": false,
+        "reviewer_agreed": null
       },
       {
         "index": 13,
@@ -431,7 +517,9 @@
         "risk_type": "",
         "rule_id": "",
         "annotator_note": "",
-        "sampled_by": "random"
+        "sampled_by": "random",
+        "reviewed": false,
+        "reviewer_agreed": null
       },
       {
         "index": 14,
@@ -441,7 +529,9 @@
         "risk_type": "",
         "rule_id": "",
         "annotator_note": "",
-        "sampled_by": "random"
+        "sampled_by": "random",
+        "reviewed": false,
+        "reviewer_agreed": null
       },
       {
         "index": 15,
@@ -451,12 +541,20 @@
         "risk_type": "免除",
         "rule_id": "",
         "annotator_note": "约定保证合同独立于主合同，违民法典682条",
-        "sampled_by": "flagged"
+        "sampled_by": "flagged",
+        "reviewed": true,
+        "reviewer_agreed": true
       }
     ],
     "annotation": {
-      "method": "AI 预标注（助手）+ 人工复核待确认",
+      "method": "AI 预标注（助手）+ AI 逐条复核 144/439 条（非人工金标）",
       "rubric": "data/evalset_real/ANNOTATION_RUBRIC.md"
+    },
+    "review": {
+      "reviewed": 6,
+      "agreed": 6,
+      "total": 15,
+      "method": "AI 预标注 + 逐条复核（同意/改判）"
     }
   },
   "real_gua_04.docx": {
@@ -481,7 +579,9 @@
         "risk_type": "",
         "rule_id": "",
         "annotator_note": "",
-        "sampled_by": "random"
+        "sampled_by": "random",
+        "reviewed": false,
+        "reviewer_agreed": null
       },
       {
         "index": 1,
@@ -491,7 +591,9 @@
         "risk_type": "",
         "rule_id": "",
         "annotator_note": "",
-        "sampled_by": "random"
+        "sampled_by": "random",
+        "reviewed": false,
+        "reviewer_agreed": null
       },
       {
         "index": 2,
@@ -501,7 +603,9 @@
         "risk_type": "",
         "rule_id": "",
         "annotator_note": "",
-        "sampled_by": "flagged"
+        "sampled_by": "flagged",
+        "reviewed": false,
+        "reviewer_agreed": null
       },
       {
         "index": 3,
@@ -511,7 +615,9 @@
         "risk_type": "",
         "rule_id": "",
         "annotator_note": "",
-        "sampled_by": "flagged"
+        "sampled_by": "flagged",
+        "reviewed": false,
+        "reviewer_agreed": null
       },
       {
         "index": 5,
@@ -521,7 +627,9 @@
         "risk_type": "格式条款",
         "rule_id": "",
         "annotator_note": "单方监督权",
-        "sampled_by": "random"
+        "sampled_by": "random",
+        "reviewed": true,
+        "reviewer_agreed": true
       },
       {
         "index": 6,
@@ -531,7 +639,9 @@
         "risk_type": "",
         "rule_id": "",
         "annotator_note": "",
-        "sampled_by": "random"
+        "sampled_by": "random",
+        "reviewed": false,
+        "reviewer_agreed": null
       },
       {
         "index": 9,
@@ -541,7 +651,9 @@
         "risk_type": "违约金",
         "rule_id": "",
         "annotator_note": "违约金比例空白，机制单向",
-        "sampled_by": "flagged"
+        "sampled_by": "flagged",
+        "reviewed": true,
+        "reviewer_agreed": true
       },
       {
         "index": 12,
@@ -551,12 +663,20 @@
         "risk_type": "",
         "rule_id": "",
         "annotator_note": "",
-        "sampled_by": "random"
+        "sampled_by": "random",
+        "reviewed": false,
+        "reviewer_agreed": null
       }
     ],
     "annotation": {
-      "method": "AI 预标注（助手）+ 人工复核待确认",
+      "method": "AI 预标注（助手）+ AI 逐条复核 144/439 条（非人工金标）",
       "rubric": "data/evalset_real/ANNOTATION_RUBRIC.md"
+    },
+    "review": {
+      "reviewed": 2,
+      "agreed": 2,
+      "total": 8,
+      "method": "AI 预标注 + 逐条复核（同意/改判）"
     }
   },
   "real_intern_02.docx": {
@@ -581,7 +701,9 @@
         "risk_type": "",
         "rule_id": "",
         "annotator_note": "",
-        "sampled_by": "random"
+        "sampled_by": "random",
+        "reviewed": false,
+        "reviewer_agreed": null
       },
       {
         "index": 1,
@@ -591,7 +713,9 @@
         "risk_type": "",
         "rule_id": "",
         "annotator_note": "",
-        "sampled_by": "random"
+        "sampled_by": "random",
+        "reviewed": false,
+        "reviewer_agreed": null
       },
       {
         "index": 2,
@@ -601,7 +725,9 @@
         "risk_type": "",
         "rule_id": "",
         "annotator_note": "",
-        "sampled_by": "flagged"
+        "sampled_by": "flagged",
+        "reviewed": false,
+        "reviewer_agreed": null
       },
       {
         "index": 3,
@@ -611,7 +737,9 @@
         "risk_type": "",
         "rule_id": "",
         "annotator_note": "",
-        "sampled_by": "flagged"
+        "sampled_by": "flagged",
+        "reviewed": false,
+        "reviewer_agreed": null
       },
       {
         "index": 4,
@@ -621,7 +749,9 @@
         "risk_type": "",
         "rule_id": "",
         "annotator_note": "",
-        "sampled_by": "flagged"
+        "sampled_by": "flagged",
+        "reviewed": false,
+        "reviewer_agreed": null
       },
       {
         "index": 5,
@@ -631,7 +761,9 @@
         "risk_type": "",
         "rule_id": "",
         "annotator_note": "",
-        "sampled_by": "flagged"
+        "sampled_by": "flagged",
+        "reviewed": false,
+        "reviewer_agreed": null
       },
       {
         "index": 6,
@@ -641,12 +773,20 @@
         "risk_type": "",
         "rule_id": "",
         "annotator_note": "",
-        "sampled_by": "flagged"
+        "sampled_by": "flagged",
+        "reviewed": false,
+        "reviewer_agreed": null
       }
     ],
     "annotation": {
-      "method": "AI 预标注（助手）+ 人工复核待确认",
+      "method": "AI 预标注（助手）+ AI 逐条复核 144/439 条（非人工金标）",
       "rubric": "data/evalset_real/ANNOTATION_RUBRIC.md"
+    },
+    "review": {
+      "reviewed": 0,
+      "agreed": 0,
+      "total": 7,
+      "method": "AI 预标注 + 逐条复核（同意/改判）"
     }
   },
   "real_intern_03.docx": {
@@ -671,7 +811,9 @@
         "risk_type": "",
         "rule_id": "",
         "annotator_note": "",
-        "sampled_by": "flagged"
+        "sampled_by": "flagged",
+        "reviewed": false,
+        "reviewer_agreed": null
       },
       {
         "index": 15,
@@ -681,7 +823,9 @@
         "risk_type": "",
         "rule_id": "",
         "annotator_note": "",
-        "sampled_by": "random"
+        "sampled_by": "random",
+        "reviewed": false,
+        "reviewer_agreed": null
       },
       {
         "index": 24,
@@ -691,7 +835,9 @@
         "risk_type": "",
         "rule_id": "",
         "annotator_note": "",
-        "sampled_by": "flagged"
+        "sampled_by": "flagged",
+        "reviewed": false,
+        "reviewer_agreed": null
       },
       {
         "index": 27,
@@ -701,7 +847,9 @@
         "risk_type": "",
         "rule_id": "",
         "annotator_note": "",
-        "sampled_by": "flagged"
+        "sampled_by": "flagged",
+        "reviewed": false,
+        "reviewer_agreed": null
       },
       {
         "index": 39,
@@ -711,7 +859,9 @@
         "risk_type": "",
         "rule_id": "",
         "annotator_note": "",
-        "sampled_by": "flagged"
+        "sampled_by": "flagged",
+        "reviewed": false,
+        "reviewer_agreed": null
       },
       {
         "index": 44,
@@ -721,7 +871,9 @@
         "risk_type": "",
         "rule_id": "",
         "annotator_note": "",
-        "sampled_by": "flagged"
+        "sampled_by": "flagged",
+        "reviewed": false,
+        "reviewer_agreed": null
       },
       {
         "index": 45,
@@ -731,7 +883,9 @@
         "risk_type": "",
         "rule_id": "",
         "annotator_note": "",
-        "sampled_by": "flagged"
+        "sampled_by": "flagged",
+        "reviewed": false,
+        "reviewer_agreed": null
       },
       {
         "index": 55,
@@ -741,7 +895,9 @@
         "risk_type": "期限",
         "rule_id": "",
         "annotator_note": "中途离开需提前七日申请并经两方同意",
-        "sampled_by": "flagged"
+        "sampled_by": "flagged",
+        "reviewed": true,
+        "reviewer_agreed": true
       },
       {
         "index": 58,
@@ -751,7 +907,9 @@
         "risk_type": "",
         "rule_id": "",
         "annotator_note": "",
-        "sampled_by": "flagged"
+        "sampled_by": "flagged",
+        "reviewed": false,
+        "reviewer_agreed": null
       },
       {
         "index": 61,
@@ -761,7 +919,9 @@
         "risk_type": "",
         "rule_id": "",
         "annotator_note": "",
-        "sampled_by": "flagged"
+        "sampled_by": "flagged",
+        "reviewed": false,
+        "reviewer_agreed": null
       },
       {
         "index": 62,
@@ -771,7 +931,9 @@
         "risk_type": "",
         "rule_id": "",
         "annotator_note": "",
-        "sampled_by": "flagged"
+        "sampled_by": "flagged",
+        "reviewed": false,
+        "reviewer_agreed": null
       },
       {
         "index": 63,
@@ -781,7 +943,9 @@
         "risk_type": "",
         "rule_id": "",
         "annotator_note": "",
-        "sampled_by": "random"
+        "sampled_by": "random",
+        "reviewed": false,
+        "reviewer_agreed": null
       },
       {
         "index": 65,
@@ -791,7 +955,9 @@
         "risk_type": "",
         "rule_id": "",
         "annotator_note": "",
-        "sampled_by": "flagged"
+        "sampled_by": "flagged",
+        "reviewed": false,
+        "reviewer_agreed": null
       },
       {
         "index": 66,
@@ -801,7 +967,9 @@
         "risk_type": "争议",
         "rule_id": "",
         "annotator_note": "管辖表述为「所在地」，不明确",
-        "sampled_by": "random"
+        "sampled_by": "random",
+        "reviewed": true,
+        "reviewer_agreed": true
       },
       {
         "index": 68,
@@ -811,7 +979,9 @@
         "risk_type": "",
         "rule_id": "",
         "annotator_note": "",
-        "sampled_by": "flagged"
+        "sampled_by": "flagged",
+        "reviewed": false,
+        "reviewer_agreed": null
       },
       {
         "index": 70,
@@ -821,7 +991,9 @@
         "risk_type": "",
         "rule_id": "",
         "annotator_note": "",
-        "sampled_by": "flagged"
+        "sampled_by": "flagged",
+        "reviewed": false,
+        "reviewer_agreed": null
       },
       {
         "index": 74,
@@ -831,7 +1003,9 @@
         "risk_type": "",
         "rule_id": "",
         "annotator_note": "",
-        "sampled_by": "random"
+        "sampled_by": "random",
+        "reviewed": false,
+        "reviewer_agreed": null
       },
       {
         "index": 75,
@@ -841,7 +1015,9 @@
         "risk_type": "",
         "rule_id": "",
         "annotator_note": "",
-        "sampled_by": "flagged"
+        "sampled_by": "flagged",
+        "reviewed": false,
+        "reviewer_agreed": null
       },
       {
         "index": 78,
@@ -851,7 +1027,9 @@
         "risk_type": "",
         "rule_id": "",
         "annotator_note": "",
-        "sampled_by": "flagged"
+        "sampled_by": "flagged",
+        "reviewed": false,
+        "reviewer_agreed": null
       },
       {
         "index": 79,
@@ -861,7 +1039,9 @@
         "risk_type": "期限",
         "rule_id": "",
         "annotator_note": "以实习成绩强制每周联系，管理偏严",
-        "sampled_by": "random"
+        "sampled_by": "random",
+        "reviewed": true,
+        "reviewer_agreed": true
       },
       {
         "index": 82,
@@ -871,12 +1051,20 @@
         "risk_type": "免除",
         "rule_id": "",
         "annotator_note": "外出实习安全责任由学生及家长承担",
-        "sampled_by": "flagged"
+        "sampled_by": "flagged",
+        "reviewed": true,
+        "reviewer_agreed": true
       }
     ],
     "annotation": {
-      "method": "AI 预标注（助手）+ 人工复核待确认",
+      "method": "AI 预标注（助手）+ AI 逐条复核 144/439 条（非人工金标）",
       "rubric": "data/evalset_real/ANNOTATION_RUBRIC.md"
+    },
+    "review": {
+      "reviewed": 4,
+      "agreed": 4,
+      "total": 21,
+      "method": "AI 预标注 + 逐条复核（同意/改判）"
     }
   },
   "real_intern_04.docx": {
@@ -901,7 +1089,9 @@
         "risk_type": "",
         "rule_id": "",
         "annotator_note": "",
-        "sampled_by": "flagged"
+        "sampled_by": "flagged",
+        "reviewed": false,
+        "reviewer_agreed": null
       },
       {
         "index": 1,
@@ -911,7 +1101,9 @@
         "risk_type": "",
         "rule_id": "",
         "annotator_note": "",
-        "sampled_by": "random"
+        "sampled_by": "random",
+        "reviewed": false,
+        "reviewer_agreed": null
       },
       {
         "index": 2,
@@ -921,7 +1113,9 @@
         "risk_type": "",
         "rule_id": "",
         "annotator_note": "",
-        "sampled_by": "flagged"
+        "sampled_by": "flagged",
+        "reviewed": false,
+        "reviewer_agreed": null
       },
       {
         "index": 3,
@@ -931,7 +1125,9 @@
         "risk_type": "",
         "rule_id": "",
         "annotator_note": "",
-        "sampled_by": "flagged"
+        "sampled_by": "flagged",
+        "reviewed": false,
+        "reviewer_agreed": null
       },
       {
         "index": 4,
@@ -941,7 +1137,9 @@
         "risk_type": "",
         "rule_id": "",
         "annotator_note": "",
-        "sampled_by": "flagged"
+        "sampled_by": "flagged",
+        "reviewed": false,
+        "reviewer_agreed": null
       },
       {
         "index": 5,
@@ -951,7 +1149,9 @@
         "risk_type": "",
         "rule_id": "",
         "annotator_note": "",
-        "sampled_by": "flagged"
+        "sampled_by": "flagged",
+        "reviewed": false,
+        "reviewer_agreed": null
       },
       {
         "index": 6,
@@ -961,12 +1161,20 @@
         "risk_type": "",
         "rule_id": "",
         "annotator_note": "",
-        "sampled_by": "flagged"
+        "sampled_by": "flagged",
+        "reviewed": false,
+        "reviewer_agreed": null
       }
     ],
     "annotation": {
-      "method": "AI 预标注（助手）+ 人工复核待确认",
+      "method": "AI 预标注（助手）+ AI 逐条复核 144/439 条（非人工金标）",
       "rubric": "data/evalset_real/ANNOTATION_RUBRIC.md"
+    },
+    "review": {
+      "reviewed": 0,
+      "agreed": 0,
+      "total": 7,
+      "method": "AI 预标注 + 逐条复核（同意/改判）"
     }
   },
   "real_labor_01.docx": {
@@ -991,7 +1199,9 @@
         "risk_type": "",
         "rule_id": "",
         "annotator_note": "",
-        "sampled_by": "flagged"
+        "sampled_by": "flagged",
+        "reviewed": false,
+        "reviewer_agreed": null
       },
       {
         "index": 9,
@@ -1001,7 +1211,9 @@
         "risk_type": "",
         "rule_id": "",
         "annotator_note": "",
-        "sampled_by": "random"
+        "sampled_by": "random",
+        "reviewed": false,
+        "reviewer_agreed": null
       },
       {
         "index": 17,
@@ -1011,7 +1223,9 @@
         "risk_type": "费用",
         "rule_id": "",
         "annotator_note": "试用期工资标准表述含「或」，约定不清",
-        "sampled_by": "random"
+        "sampled_by": "random",
+        "reviewed": true,
+        "reviewer_agreed": true
       },
       {
         "index": 27,
@@ -1021,7 +1235,9 @@
         "risk_type": "",
         "rule_id": "",
         "annotator_note": "",
-        "sampled_by": "random"
+        "sampled_by": "random",
+        "reviewed": false,
+        "reviewer_agreed": null
       },
       {
         "index": 28,
@@ -1031,7 +1247,9 @@
         "risk_type": "",
         "rule_id": "",
         "annotator_note": "",
-        "sampled_by": "random"
+        "sampled_by": "random",
+        "reviewed": false,
+        "reviewer_agreed": null
       },
       {
         "index": 33,
@@ -1041,7 +1259,9 @@
         "risk_type": "",
         "rule_id": "",
         "annotator_note": "",
-        "sampled_by": "flagged"
+        "sampled_by": "flagged",
+        "reviewed": false,
+        "reviewer_agreed": null
       },
       {
         "index": 34,
@@ -1051,7 +1271,9 @@
         "risk_type": "",
         "rule_id": "",
         "annotator_note": "",
-        "sampled_by": "flagged"
+        "sampled_by": "flagged",
+        "reviewed": false,
+        "reviewer_agreed": null
       },
       {
         "index": 39,
@@ -1061,7 +1283,9 @@
         "risk_type": "",
         "rule_id": "",
         "annotator_note": "",
-        "sampled_by": "flagged"
+        "sampled_by": "flagged",
+        "reviewed": false,
+        "reviewer_agreed": null
       },
       {
         "index": 41,
@@ -1071,12 +1295,20 @@
         "risk_type": "",
         "rule_id": "",
         "annotator_note": "",
-        "sampled_by": "random"
+        "sampled_by": "random",
+        "reviewed": false,
+        "reviewer_agreed": null
       }
     ],
     "annotation": {
-      "method": "AI 预标注（助手）+ 人工复核待确认",
+      "method": "AI 预标注（助手）+ AI 逐条复核 144/439 条（非人工金标）",
       "rubric": "data/evalset_real/ANNOTATION_RUBRIC.md"
+    },
+    "review": {
+      "reviewed": 1,
+      "agreed": 1,
+      "total": 9,
+      "method": "AI 预标注 + 逐条复核（同意/改判）"
     }
   },
   "real_labor_02.docx": {
@@ -1101,7 +1333,9 @@
         "risk_type": "",
         "rule_id": "",
         "annotator_note": "",
-        "sampled_by": "random"
+        "sampled_by": "random",
+        "reviewed": false,
+        "reviewer_agreed": null
       },
       {
         "index": 9,
@@ -1111,7 +1345,9 @@
         "risk_type": "",
         "rule_id": "",
         "annotator_note": "",
-        "sampled_by": "random"
+        "sampled_by": "random",
+        "reviewed": false,
+        "reviewer_agreed": null
       },
       {
         "index": 16,
@@ -1121,7 +1357,9 @@
         "risk_type": "",
         "rule_id": "",
         "annotator_note": "",
-        "sampled_by": "random"
+        "sampled_by": "random",
+        "reviewed": false,
+        "reviewer_agreed": null
       },
       {
         "index": 28,
@@ -1131,7 +1369,9 @@
         "risk_type": "",
         "rule_id": "",
         "annotator_note": "",
-        "sampled_by": "random"
+        "sampled_by": "random",
+        "reviewed": false,
+        "reviewer_agreed": null
       },
       {
         "index": 37,
@@ -1141,7 +1381,9 @@
         "risk_type": "",
         "rule_id": "",
         "annotator_note": "",
-        "sampled_by": "random"
+        "sampled_by": "random",
+        "reviewed": false,
+        "reviewer_agreed": null
       },
       {
         "index": 39,
@@ -1151,7 +1393,9 @@
         "risk_type": "",
         "rule_id": "",
         "annotator_note": "",
-        "sampled_by": "flagged"
+        "sampled_by": "flagged",
+        "reviewed": false,
+        "reviewer_agreed": null
       },
       {
         "index": 41,
@@ -1161,12 +1405,20 @@
         "risk_type": "",
         "rule_id": "",
         "annotator_note": "",
-        "sampled_by": "flagged"
+        "sampled_by": "flagged",
+        "reviewed": false,
+        "reviewer_agreed": null
       }
     ],
     "annotation": {
-      "method": "AI 预标注（助手）+ 人工复核待确认",
+      "method": "AI 预标注（助手）+ AI 逐条复核 144/439 条（非人工金标）",
       "rubric": "data/evalset_real/ANNOTATION_RUBRIC.md"
+    },
+    "review": {
+      "reviewed": 0,
+      "agreed": 0,
+      "total": 7,
+      "method": "AI 预标注 + 逐条复核（同意/改判）"
     }
   },
   "real_labor_03.docx": {
@@ -1191,7 +1443,9 @@
         "risk_type": "",
         "rule_id": "",
         "annotator_note": "",
-        "sampled_by": "flagged"
+        "sampled_by": "flagged",
+        "reviewed": false,
+        "reviewer_agreed": null
       },
       {
         "index": 9,
@@ -1201,7 +1455,9 @@
         "risk_type": "",
         "rule_id": "",
         "annotator_note": "",
-        "sampled_by": "flagged"
+        "sampled_by": "flagged",
+        "reviewed": false,
+        "reviewer_agreed": null
       },
       {
         "index": 22,
@@ -1211,7 +1467,9 @@
         "risk_type": "",
         "rule_id": "",
         "annotator_note": "",
-        "sampled_by": "flagged"
+        "sampled_by": "flagged",
+        "reviewed": false,
+        "reviewer_agreed": null
       },
       {
         "index": 30,
@@ -1221,7 +1479,9 @@
         "risk_type": "",
         "rule_id": "",
         "annotator_note": "",
-        "sampled_by": "random"
+        "sampled_by": "random",
+        "reviewed": false,
+        "reviewer_agreed": null
       },
       {
         "index": 31,
@@ -1231,7 +1491,9 @@
         "risk_type": "",
         "rule_id": "",
         "annotator_note": "",
-        "sampled_by": "flagged"
+        "sampled_by": "flagged",
+        "reviewed": false,
+        "reviewer_agreed": null
       },
       {
         "index": 33,
@@ -1241,7 +1503,9 @@
         "risk_type": "",
         "rule_id": "",
         "annotator_note": "",
-        "sampled_by": "random"
+        "sampled_by": "random",
+        "reviewed": false,
+        "reviewer_agreed": null
       },
       {
         "index": 37,
@@ -1251,7 +1515,9 @@
         "risk_type": "",
         "rule_id": "",
         "annotator_note": "",
-        "sampled_by": "random"
+        "sampled_by": "random",
+        "reviewed": false,
+        "reviewer_agreed": null
       },
       {
         "index": 52,
@@ -1261,7 +1527,9 @@
         "risk_type": "",
         "rule_id": "",
         "annotator_note": "",
-        "sampled_by": "flagged"
+        "sampled_by": "flagged",
+        "reviewed": false,
+        "reviewer_agreed": null
       },
       {
         "index": 53,
@@ -1271,7 +1539,9 @@
         "risk_type": "",
         "rule_id": "",
         "annotator_note": "",
-        "sampled_by": "random"
+        "sampled_by": "random",
+        "reviewed": false,
+        "reviewer_agreed": null
       },
       {
         "index": 55,
@@ -1281,18 +1551,26 @@
         "risk_type": "",
         "rule_id": "",
         "annotator_note": "",
-        "sampled_by": "random"
+        "sampled_by": "random",
+        "reviewed": false,
+        "reviewer_agreed": null
       }
     ],
     "annotation": {
-      "method": "AI 预标注（助手）+ 人工复核待确认",
+      "method": "AI 预标注（助手）+ AI 逐条复核 144/439 条（非人工金标）",
       "rubric": "data/evalset_real/ANNOTATION_RUBRIC.md"
+    },
+    "review": {
+      "reviewed": 0,
+      "agreed": 0,
+      "total": 10,
+      "method": "AI 预标注 + 逐条复核（同意/改判）"
     }
   },
   "real_loan_01.docx": {
     "contract_type": "loan",
     "clause_count": 188,
-    "risk_clauses": 30,
+    "risk_clauses": 29,
     "sampling": {
       "method": "stratified",
       "flagged_all": 45,
@@ -1311,17 +1589,21 @@
         "risk_type": "",
         "rule_id": "",
         "annotator_note": "",
-        "sampled_by": "flagged"
+        "sampled_by": "flagged",
+        "reviewed": false,
+        "reviewer_agreed": null
       },
       {
         "index": 8,
         "text": "（七）您已经特别注意到了其中有关您应按合同约定用途使用信贷资金的条款、不得挪用信贷资金（包括但不限于将信贷资金购买或投向房地产等行为）的条款，以及应向兴业银行出具资金用途承诺函的要求，并且您已经充分知晓和理解，兴业银行将针对挪用信贷资金的行为采取提前收贷、要求整改、停止发放本合同项下未发放的借款/融资、下调贷款风险分类、停止支付本合同项下未支付的借款/融资、调减或停止授信等措施并追究您法律责任的后果；",
-        "is_risk": true,
-        "level": "低",
-        "risk_type": "格式条款",
+        "is_risk": false,
+        "level": "无",
+        "risk_type": "",
         "rule_id": "",
         "annotator_note": "挪用资金后果告知，措施严厉但属风控常规",
-        "sampled_by": "flagged"
+        "sampled_by": "flagged",
+        "reviewed": true,
+        "reviewer_agreed": false
       },
       {
         "index": 18,
@@ -1331,7 +1613,9 @@
         "risk_type": "",
         "rule_id": "",
         "annotator_note": "",
-        "sampled_by": "random"
+        "sampled_by": "random",
+        "reviewed": false,
+        "reviewer_agreed": null
       },
       {
         "index": 21,
@@ -1341,7 +1625,9 @@
         "risk_type": "",
         "rule_id": "",
         "annotator_note": "",
-        "sampled_by": "flagged"
+        "sampled_by": "flagged",
+        "reviewed": false,
+        "reviewer_agreed": null
       },
       {
         "index": 29,
@@ -1351,7 +1637,9 @@
         "risk_type": "利率",
         "rule_id": "",
         "annotator_note": "按360天折算日利率，略高于按365天",
-        "sampled_by": "flagged"
+        "sampled_by": "flagged",
+        "reviewed": true,
+        "reviewer_agreed": true
       },
       {
         "index": 31,
@@ -1361,7 +1649,9 @@
         "risk_type": "",
         "rule_id": "",
         "annotator_note": "",
-        "sampled_by": "flagged"
+        "sampled_by": "flagged",
+        "reviewed": false,
+        "reviewer_agreed": null
       },
       {
         "index": 33,
@@ -1371,7 +1661,9 @@
         "risk_type": "利率",
         "rule_id": "",
         "annotator_note": "取消基准利率时可单方重定，协商不成可提前收贷",
-        "sampled_by": "flagged"
+        "sampled_by": "flagged",
+        "reviewed": true,
+        "reviewer_agreed": true
       },
       {
         "index": 41,
@@ -1381,7 +1673,9 @@
         "risk_type": "",
         "rule_id": "",
         "annotator_note": "",
-        "sampled_by": "flagged"
+        "sampled_by": "flagged",
+        "reviewed": false,
+        "reviewer_agreed": null
       },
       {
         "index": 43,
@@ -1391,7 +1685,9 @@
         "risk_type": "",
         "rule_id": "",
         "annotator_note": "",
-        "sampled_by": "flagged"
+        "sampled_by": "flagged",
+        "reviewed": false,
+        "reviewer_agreed": null
       },
       {
         "index": 45,
@@ -1401,17 +1697,21 @@
         "risk_type": "格式条款",
         "rule_id": "",
         "annotator_note": "政策变化可单方重定借款金额与利率",
-        "sampled_by": "flagged"
+        "sampled_by": "flagged",
+        "reviewed": true,
+        "reviewer_agreed": true
       },
       {
         "index": 59,
         "text": "三、放款后，债务人必须在每个还款日的北京时间 18点前将足额款项存入约定还款账户，因款项存入时间延迟导致借款发生逾期的，相关责任由债务人自行承担。债务人授权债权人直接从该账户中扣收有关款项用于归还本合同项下借款本息及债权人实现债权的各项费用，包括但不限于在本合同规定的还款日正常扣款，以及债务人申请提前还款、贷款逾期、债权人宣布贷款提前到期等情形下在非合同约定的还款日扣款。授权期限自贷款发放之日起至债务人全额结清本合同项下借款本息及债权人实现债权的各项费用之日止。如果债务人有意变更授权内容，须与债权人协商一致。约定还款账户发生挂失、冻结、止付、结清，或债务人需要变更约定还款账户的，债务人应到兴业银行办理约定还款账户变更手续。在变更手续生效前，若原约定还款账户已无法足额划款债务人应到兴业银行办理柜面还款。债务人未及时办理约定还款账户变更手续或未及时到兴业银行柜面还款导致未按期足额清偿到期借款本息及其他费用的债务人应承担违约责任。出于化解贷款逾期目的，若债务人约定还款账户中款项不足以扣收的，按照本合同第十五条特别约定条款九的规定执行，直至债务人还清全部借款本息以及债务人在本合同项下的全部责任和义务完全履行完毕之日为止。债务人同意债权人有权决定各项费用具体扣收顺序，且当债务人对债权人负担多项债务种类相同的，债务人给付不足以或有可能不足以清偿全部债务的，债权人亦有权决定各项债务的具体清偿或扣收顺序。如果账户中款项的货币与借款货币不一致，债权人有权按扣收当日债权人公布的中间价折算成借款货币扣收，本款约定的账户若涉及理财产品或结构性存款等产品，债务人在此表示愿意配合债权人，并授权债权人，当发生上述情况，债权人有权直接代为发起相关产品赎回申请或采取其他必要措施，以确保债权人顺利扣收上述款项，债务人应提供一切必要配合，如果债务人有意变更，须与债权人协商一致。本笔借款的约定还款账户见本合同第十五条特别约定条款四（二）。",
         "is_risk": true,
-        "level": "高",
+        "level": "中",
         "risk_type": "格式条款",
         "rule_id": "",
         "annotator_note": "概括授权扣划、决定清偿顺序、代赎回理财",
-        "sampled_by": "flagged"
+        "sampled_by": "flagged",
+        "reviewed": true,
+        "reviewer_agreed": false
       },
       {
         "index": 60,
@@ -1421,7 +1721,9 @@
         "risk_type": "",
         "rule_id": "",
         "annotator_note": "",
-        "sampled_by": "random"
+        "sampled_by": "random",
+        "reviewed": false,
+        "reviewer_agreed": null
       },
       {
         "index": 61,
@@ -1431,7 +1733,9 @@
         "risk_type": "费用",
         "rule_id": "",
         "annotator_note": "提前还款需申请并经债权人同意",
-        "sampled_by": "flagged"
+        "sampled_by": "flagged",
+        "reviewed": true,
+        "reviewer_agreed": true
       },
       {
         "index": 62,
@@ -1441,7 +1745,9 @@
         "risk_type": "利率",
         "rule_id": "",
         "annotator_note": "逾期罚息并计收复利",
-        "sampled_by": "flagged"
+        "sampled_by": "flagged",
+        "reviewed": true,
+        "reviewer_agreed": true
       },
       {
         "index": 73,
@@ -1451,7 +1757,9 @@
         "risk_type": "个人信息",
         "rule_id": "",
         "annotator_note": "概括授权征信报送",
-        "sampled_by": "flagged"
+        "sampled_by": "flagged",
+        "reviewed": true,
+        "reviewer_agreed": true
       },
       {
         "index": 74,
@@ -1461,7 +1769,9 @@
         "risk_type": "个人信息",
         "rule_id": "",
         "annotator_note": "违约失信信息可向新闻媒体披露",
-        "sampled_by": "flagged"
+        "sampled_by": "flagged",
+        "reviewed": true,
+        "reviewer_agreed": true
       },
       {
         "index": 75,
@@ -1471,7 +1781,9 @@
         "risk_type": "个人信息",
         "rule_id": "",
         "annotator_note": "失信信息行业共享并社会公示",
-        "sampled_by": "flagged"
+        "sampled_by": "flagged",
+        "reviewed": true,
+        "reviewer_agreed": true
       },
       {
         "index": 76,
@@ -1481,7 +1793,9 @@
         "risk_type": "格式条款",
         "rule_id": "",
         "annotator_note": "联合失信惩戒措施",
-        "sampled_by": "random"
+        "sampled_by": "random",
+        "reviewed": true,
+        "reviewer_agreed": true
       },
       {
         "index": 81,
@@ -1491,17 +1805,21 @@
         "risk_type": "免除",
         "rule_id": "",
         "annotator_note": "提前收贷且不就由此造成的损失负责",
-        "sampled_by": "flagged"
+        "sampled_by": "flagged",
+        "reviewed": true,
+        "reviewer_agreed": true
       },
       {
         "index": 94,
         "text": "九、本合同立约各方同意，债权人有权将本合同项下全部的借贷债权以及相关的担保权益转让给第三方（或设立信托等特殊目的载体），而无须经过其他立约各方的同意。债权人转让本合同项下的借贷债权及担保权益的（或设立信托等特殊目的载体），债权人在本合同项下的权利和义务一并由受让方承接，其他立约各方仍应承担本合同项下的所有义务。债权人将通过全国性媒体、债权人网站等渠道发布公告或网上银行、手机银行、微信银行、营业网点等渠道发布公告的方式或其他方式（包括但不限于电话、短信、电子邮件、微信等）通知其他立约各方，通知发出后债权转让及相关的担保权益转让即产生法律效力。债权人有权接受债权受让人委托作为信贷管理人按照本合同的约定进行催收、贷后管理等委托事项，并根据征信管理要求，在借款结清前，履行征信报送义务。未经债权人书面同意的，担保人（如有）不得将其在本合同项下的权利、义务转让给其他方。",
         "is_risk": true,
-        "level": "低",
+        "level": "中",
         "risk_type": "格式条款",
         "rule_id": "",
         "annotator_note": "债权转让无需同意，以公告方式通知",
-        "sampled_by": "flagged"
+        "sampled_by": "flagged",
+        "reviewed": true,
+        "reviewer_agreed": false
       },
       {
         "index": 95,
@@ -1511,7 +1829,9 @@
         "risk_type": "",
         "rule_id": "",
         "annotator_note": "",
-        "sampled_by": "flagged"
+        "sampled_by": "flagged",
+        "reviewed": false,
+        "reviewer_agreed": null
       },
       {
         "index": 96,
@@ -1521,7 +1841,9 @@
         "risk_type": "",
         "rule_id": "",
         "annotator_note": "",
-        "sampled_by": "flagged"
+        "sampled_by": "flagged",
+        "reviewed": false,
+        "reviewer_agreed": null
       },
       {
         "index": 115,
@@ -1531,7 +1853,9 @@
         "risk_type": "",
         "rule_id": "",
         "annotator_note": "",
-        "sampled_by": "flagged"
+        "sampled_by": "flagged",
+        "reviewed": false,
+        "reviewer_agreed": null
       },
       {
         "index": 117,
@@ -1541,7 +1865,9 @@
         "risk_type": "",
         "rule_id": "",
         "annotator_note": "",
-        "sampled_by": "flagged"
+        "sampled_by": "flagged",
+        "reviewed": false,
+        "reviewer_agreed": null
       },
       {
         "index": 119,
@@ -1551,7 +1877,9 @@
         "risk_type": "违约金",
         "rule_id": "",
         "annotator_note": "违约金之外另赔实际损失",
-        "sampled_by": "flagged"
+        "sampled_by": "flagged",
+        "reviewed": true,
+        "reviewer_agreed": true
       },
       {
         "index": 121,
@@ -1561,7 +1889,9 @@
         "risk_type": "个人信息",
         "rule_id": "",
         "annotator_note": "失信信息报送与联合惩戒",
-        "sampled_by": "flagged"
+        "sampled_by": "flagged",
+        "reviewed": true,
+        "reviewer_agreed": true
       },
       {
         "index": 122,
@@ -1571,7 +1901,9 @@
         "risk_type": "",
         "rule_id": "",
         "annotator_note": "",
-        "sampled_by": "flagged"
+        "sampled_by": "flagged",
+        "reviewed": false,
+        "reviewer_agreed": null
       },
       {
         "index": 123,
@@ -1581,7 +1913,9 @@
         "risk_type": "违约金",
         "rule_id": "",
         "annotator_note": "重复计收时按较高标准执行",
-        "sampled_by": "flagged"
+        "sampled_by": "flagged",
+        "reviewed": true,
+        "reviewer_agreed": true
       },
       {
         "index": 124,
@@ -1591,17 +1925,21 @@
         "risk_type": "",
         "rule_id": "",
         "annotator_note": "",
-        "sampled_by": "flagged"
+        "sampled_by": "flagged",
+        "reviewed": false,
+        "reviewer_agreed": null
       },
       {
         "index": 125,
         "text": "一、债务人同意并确认本合同第十五条特别约定条款一中记载的地址为本合同项下通知事项以及发生纠纷时相关诉讼（仲裁）、公证等法律文书（包括但不限于签约各方的各类通知、文件；法院或仲裁庭送达的起诉状（或仲裁申请书）及证据、传票、应诉通知书、举证通知书、开庭通知书、支付令、判决书（裁决书）、裁定书、调解书、执行通知书、限期履行通知书等诉讼或仲裁审理、实现担保物权程序以及执行阶段法律文书；公证机构送达的各类通知和法律文书）的有效送达地址，并进一步同意债权人、公证机构、法院等司法机关以及其他通知和法律文书送达人均有权选择纸质或电子方式送达，其中，电子送达方式包括但不限于电子邮箱、中国审判流程信息公开网、全国统一送达平台、地方性或专门性的法院网络服务平台以及送达人的电子网络平台、电子 APP 等。",
         "is_risk": true,
-        "level": "中",
+        "level": "低",
         "risk_type": "格式条款",
         "rule_id": "",
         "annotator_note": "概括同意电子送达诉讼文书",
-        "sampled_by": "flagged"
+        "sampled_by": "flagged",
+        "reviewed": true,
+        "reviewer_agreed": false
       },
       {
         "index": 126,
@@ -1611,7 +1949,9 @@
         "risk_type": "格式条款",
         "rule_id": "",
         "annotator_note": "送达地址约定适用于全部阶段",
-        "sampled_by": "flagged"
+        "sampled_by": "flagged",
+        "reviewed": true,
+        "reviewer_agreed": true
       },
       {
         "index": 127,
@@ -1621,27 +1961,33 @@
         "risk_type": "",
         "rule_id": "",
         "annotator_note": "",
-        "sampled_by": "flagged"
+        "sampled_by": "flagged",
+        "reviewed": false,
+        "reviewer_agreed": null
       },
       {
         "index": 131,
         "text": "四、因债务人提供或确认的送达地址不准确、不真实，或送达地址变更后未及时通知对方和仲裁机构、人民法院、公证机构导致无法实际送达的，债务人应自行承担相应法律后果，并视为已有效送达",
         "is_risk": true,
-        "level": "中",
+        "level": "低",
         "risk_type": "格式条款",
         "rule_id": "",
         "annotator_note": "地址不准确后果自负并视为已送达",
-        "sampled_by": "flagged"
+        "sampled_by": "flagged",
+        "reviewed": true,
+        "reviewer_agreed": false
       },
       {
         "index": 135,
         "text": "五、债权人以合同载明的住所地为送达地址。债权人在其网站、网上银行、电话银行或营业网点发布公告的方式发送通知的，以公告发布之日视为送达日。债务人如果发生接受文书送达地址变更的，则应通知债权人，如债务人未通知或非因债权人其自身原因导致通讯出现的传送失误、缺漏或延迟的，债权人不承担责任。",
         "is_risk": true,
-        "level": "中",
+        "level": "低",
         "risk_type": "格式条款",
         "rule_id": "",
         "annotator_note": "债权人以住所地为送达地址并可公告送达",
-        "sampled_by": "flagged"
+        "sampled_by": "flagged",
+        "reviewed": true,
+        "reviewer_agreed": false
       },
       {
         "index": 136,
@@ -1651,7 +1997,9 @@
         "risk_type": "",
         "rule_id": "",
         "annotator_note": "",
-        "sampled_by": "flagged"
+        "sampled_by": "flagged",
+        "reviewed": false,
+        "reviewer_agreed": null
       },
       {
         "index": 137,
@@ -1661,7 +2009,9 @@
         "risk_type": "",
         "rule_id": "",
         "annotator_note": "",
-        "sampled_by": "flagged"
+        "sampled_by": "flagged",
+        "reviewed": false,
+        "reviewer_agreed": null
       },
       {
         "index": 143,
@@ -1671,7 +2021,9 @@
         "risk_type": "",
         "rule_id": "",
         "annotator_note": "",
-        "sampled_by": "flagged"
+        "sampled_by": "flagged",
+        "reviewed": false,
+        "reviewer_agreed": null
       },
       {
         "index": 145,
@@ -1681,7 +2033,9 @@
         "risk_type": "解除",
         "rule_id": "",
         "annotator_note": "政策变更可单方终止并宣布提前到期",
-        "sampled_by": "flagged"
+        "sampled_by": "flagged",
+        "reviewed": true,
+        "reviewer_agreed": true
       },
       {
         "index": 146,
@@ -1691,17 +2045,21 @@
         "risk_type": "",
         "rule_id": "",
         "annotator_note": "",
-        "sampled_by": "flagged"
+        "sampled_by": "flagged",
+        "reviewed": false,
+        "reviewer_agreed": null
       },
       {
         "index": 147,
         "text": "五、在不侵害债务人合法权益的前提下，债务人认可并同意债权人根据经营管理需要授权或委托兴业银行其他分支机构履行本合同项下权利和义务（包括但不限于授权或委托兴业银行其他分支机构签订相关合同等），债务人可与具体提供服务兴业银行具体分支机构签订相关合同，或直接接受兴业银行授权具体分支机构提供服务。在不增加债务人因本合同所负担的债务的情况下，兴业银行可将本合同项下贷款划归兴业银行其他分支机构承接管理，债务人对此表示认可，债权人的上述行为无需另行征得债务人同意。若债务人对上述行为持有异议，请及时向兴业银行总行客服热线：95561咨询、协商，如协商不一致则债务人可提前归还本笔贷款。",
         "is_risk": true,
-        "level": "中",
+        "level": "低",
         "risk_type": "格式条款",
         "rule_id": "",
         "annotator_note": "可授权其他分支机构履行且无需同意",
-        "sampled_by": "flagged"
+        "sampled_by": "flagged",
+        "reviewed": true,
+        "reviewer_agreed": false
       },
       {
         "index": 148,
@@ -1711,7 +2069,9 @@
         "risk_type": "格式条款",
         "rule_id": "",
         "annotator_note": "可单方调减或取消未使用额度",
-        "sampled_by": "flagged"
+        "sampled_by": "flagged",
+        "reviewed": true,
+        "reviewer_agreed": true
       },
       {
         "index": 156,
@@ -1721,7 +2081,9 @@
         "risk_type": "",
         "rule_id": "",
         "annotator_note": "",
-        "sampled_by": "random"
+        "sampled_by": "random",
+        "reviewed": false,
+        "reviewer_agreed": null
       },
       {
         "index": 168,
@@ -1731,7 +2093,9 @@
         "risk_type": "",
         "rule_id": "",
         "annotator_note": "",
-        "sampled_by": "flagged"
+        "sampled_by": "flagged",
+        "reviewed": false,
+        "reviewer_agreed": null
       },
       {
         "index": 169,
@@ -1741,7 +2105,9 @@
         "risk_type": "利率",
         "rule_id": "",
         "annotator_note": "罚息上浮比例空白，待填",
-        "sampled_by": "flagged"
+        "sampled_by": "flagged",
+        "reviewed": true,
+        "reviewer_agreed": true
       },
       {
         "index": 177,
@@ -1751,7 +2117,9 @@
         "risk_type": "费用",
         "rule_id": "",
         "annotator_note": "提前还款按比例收取违约金",
-        "sampled_by": "flagged"
+        "sampled_by": "flagged",
+        "reviewed": true,
+        "reviewer_agreed": true
       },
       {
         "index": 180,
@@ -1761,7 +2129,9 @@
         "risk_type": "担保",
         "rule_id": "",
         "annotator_note": "债权人放弃物保不免除其他担保人责任",
-        "sampled_by": "random"
+        "sampled_by": "random",
+        "reviewed": true,
+        "reviewer_agreed": true
       },
       {
         "index": 181,
@@ -1771,48 +2141,62 @@
         "risk_type": "违约金",
         "rule_id": "",
         "annotator_note": "其他违约行为按借款金额比例计违约金",
-        "sampled_by": "flagged"
+        "sampled_by": "flagged",
+        "reviewed": true,
+        "reviewer_agreed": true
       },
       {
         "index": 183,
         "text": "九、债务人需按照本合同相关规定及时足额偿还借款。若债务人约定还款账户中款项不足以扣收的，债务人授权债权人无须经过司法程序在本合同规定的还款日，按以下第 种方式扣款。壹、直接从债务人开立在债权人处和兴业银行所有分支机构及子公司的账户中扣收款项，包括但不限于借款本息（含本金、利息、罚息、复利）、违约金、损害赔偿金、贷款人实现债权的费用等。贰、其他",
         "is_risk": true,
-        "level": "高",
+        "level": "中",
         "risk_type": "格式条款",
         "rule_id": "",
         "annotator_note": "概括授权从所有账户直接扣收，含理财赎回",
-        "sampled_by": "flagged"
+        "sampled_by": "flagged",
+        "reviewed": true,
+        "reviewer_agreed": false
       },
       {
         "index": 184,
         "text": "十、当债权人依照本合同的约定提前收贷时，债务人授权债权人采取以下第种措施，而无须为正当行使上述权利所引起的损失负责壹、直接从债务人开立在债权人处和兴业银行所有分支机构及子公司的账户中扣收款项，包括但不限于借款本息（含本金、利息、罚息、复利）、违约金、损害赔偿金、贷款人实现债权的费用等，或行使担保权。贰、其他",
         "is_risk": true,
-        "level": "高",
+        "level": "中",
         "risk_type": "格式条款",
         "rule_id": "",
         "annotator_note": "提前收贷可直接扣划且不承担损失",
-        "sampled_by": "flagged"
+        "sampled_by": "flagged",
+        "reviewed": true,
+        "reviewer_agreed": false
       },
       {
         "index": 185,
         "text": "十一、争议解决在本合同履行过程中发生争议，可以通过协商解决；协商不成的，按以下第 种方式解决壹、向债权人住所地人民法院或有管辖权的互联网法院提起诉讼，双方一致同意可选用简易程序进行审理。贰、向 仲裁委员会申请仲裁，并适用该仲裁委员会在仲裁时有效的仲裁规则解决纠纷。仲裁庭的开庭地点选择在 开庭。仲裁裁决为终局裁决，对各方均有约束力。提交仲裁时，在仲裁规则允许的范围内，双方一致同意选用简易程序进行审理，且相关法律文书（含仲裁法律文书）的送交以邮件快速专递寄送本合同记载的对方当事人通讯地址（该地址如有变更，应毫不延迟地书面通知对方及仲裁委员会），即视为送达。叁、其他",
         "is_risk": true,
-        "level": "中",
+        "level": "低",
         "risk_type": "争议",
         "rule_id": "",
         "annotator_note": "管辖约定为债权人住所地法院",
-        "sampled_by": "flagged"
+        "sampled_by": "flagged",
+        "reviewed": true,
+        "reviewer_agreed": false
       }
     ],
     "annotation": {
-      "method": "AI 预标注（助手）+ 人工复核待确认",
+      "method": "AI 预标注（助手）+ AI 逐条复核 144/439 条（非人工金标）",
       "rubric": "data/evalset_real/ANNOTATION_RUBRIC.md"
+    },
+    "review": {
+      "reviewed": 30,
+      "agreed": 20,
+      "total": 50,
+      "method": "AI 预标注 + 逐条复核（同意/改判）"
     }
   },
   "real_loan_02.docx": {
     "contract_type": "loan",
     "clause_count": 184,
-    "risk_clauses": 28,
+    "risk_clauses": 26,
     "sampling": {
       "method": "stratified",
       "flagged_all": 42,
@@ -1831,27 +2215,33 @@
         "risk_type": "",
         "rule_id": "",
         "annotator_note": "",
-        "sampled_by": "flagged"
+        "sampled_by": "flagged",
+        "reviewed": false,
+        "reviewer_agreed": null
       },
       {
         "index": 6,
         "text": "（五）您已经特别注意到了其中有关您应按合同约定用途使用信贷资金的条款、不得挪用信贷资金的条款，并且您已经充分知晓和理解，兴业银行将针对挪用信贷资金的行为采取提前收贷、停止发放本合同项下未发放的借款/融资、停止支付本合同项下未支付的借款/融资、调减或停止授信等措施并追究您法律责任的后果。",
-        "is_risk": true,
-        "level": "低",
-        "risk_type": "格式条款",
+        "is_risk": false,
+        "level": "无",
+        "risk_type": "",
         "rule_id": "",
         "annotator_note": "挪用资金后果告知，措施严厉",
-        "sampled_by": "flagged"
+        "sampled_by": "flagged",
+        "reviewed": true,
+        "reviewer_agreed": false
       },
       {
         "index": 17,
         "text": "二、若前款约定的借款期限起止日与借款借据所记载的借款期限起止日不一致的，则以借款借据中的记载为准。",
-        "is_risk": true,
-        "level": "低",
-        "risk_type": "格式条款",
+        "is_risk": false,
+        "level": "无",
+        "risk_type": "",
         "rule_id": "",
         "annotator_note": "借据记载优先于合同正文",
-        "sampled_by": "random"
+        "sampled_by": "random",
+        "reviewed": true,
+        "reviewer_agreed": false
       },
       {
         "index": 18,
@@ -1861,7 +2251,9 @@
         "risk_type": "",
         "rule_id": "",
         "annotator_note": "",
-        "sampled_by": "flagged"
+        "sampled_by": "flagged",
+        "reviewed": false,
+        "reviewer_agreed": null
       },
       {
         "index": 19,
@@ -1871,7 +2263,9 @@
         "risk_type": "",
         "rule_id": "",
         "annotator_note": "",
-        "sampled_by": "random"
+        "sampled_by": "random",
+        "reviewed": false,
+        "reviewer_agreed": null
       },
       {
         "index": 26,
@@ -1881,7 +2275,9 @@
         "risk_type": "利率",
         "rule_id": "",
         "annotator_note": "按360天折算日利率",
-        "sampled_by": "flagged"
+        "sampled_by": "flagged",
+        "reviewed": true,
+        "reviewer_agreed": true
       },
       {
         "index": 28,
@@ -1891,7 +2287,9 @@
         "risk_type": "",
         "rule_id": "",
         "annotator_note": "",
-        "sampled_by": "flagged"
+        "sampled_by": "flagged",
+        "reviewed": false,
+        "reviewer_agreed": null
       },
       {
         "index": 30,
@@ -1901,7 +2299,9 @@
         "risk_type": "利率",
         "rule_id": "",
         "annotator_note": "取消基准时可单方重定利率，协商不成可提前收贷",
-        "sampled_by": "flagged"
+        "sampled_by": "flagged",
+        "reviewed": true,
+        "reviewer_agreed": true
       },
       {
         "index": 38,
@@ -1911,7 +2311,9 @@
         "risk_type": "",
         "rule_id": "",
         "annotator_note": "",
-        "sampled_by": "flagged"
+        "sampled_by": "flagged",
+        "reviewed": false,
+        "reviewer_agreed": null
       },
       {
         "index": 40,
@@ -1921,7 +2323,9 @@
         "risk_type": "",
         "rule_id": "",
         "annotator_note": "",
-        "sampled_by": "flagged"
+        "sampled_by": "flagged",
+        "reviewed": false,
+        "reviewer_agreed": null
       },
       {
         "index": 42,
@@ -1931,17 +2335,21 @@
         "risk_type": "格式条款",
         "rule_id": "",
         "annotator_note": "政策变化可单方重定金额与利率",
-        "sampled_by": "flagged"
+        "sampled_by": "flagged",
+        "reviewed": true,
+        "reviewer_agreed": true
       },
       {
         "index": 58,
         "text": "四、放款后，债务人必须在每个还款日的北京时间 18 点前将足额款项存入约定还款账户，因款项存入时间延迟导致借款发生逾期的，相关责任由债务人自行承担。债务人授权债权人直接从该账户中扣收有关款项用于归还本合同项下借款本息及债权人实现债权的各项费用，包括但不限于在本合同规定的还款日正常扣款，以及债务人申请提前还款、贷款逾期、债权人宣布贷款提前到期等情形下在非合同约定的还款日扣款。授权期限自贷款发放之日起至债务人全额结清本合同项下借款本息及债权人实现债权的各项费用之日止。如果债务人有意变更授权内容，须与债权人协商一致。约定还款账户发生挂失、冻结、止付、结清，或债务人需要变更约定还款账户的，债务人应到兴业银行办理约定还款账户变更手续。在变更手续生效前，若原约定还款账户已无法足额划款债务人应到兴业银行办理柜面还款。债务人未及时办理约定还款账户变更手续或未及时到兴业银行柜面还款导致未按期足额清偿到期借款本息及其他费用的债务人应承担违约责任。本笔借款的约定还款账户见本合同第十五条特别约定条款四（二）。若债务人约定还款账户中款项不足以扣收的，按照本合同第十五条特别约定条款八的规定执行，直至债务人还清全部借款本息以及债务人在本合同项下的全部责任和义务完全履行完毕之日为止。债务人同意债权人有权决定各项费用具体扣收顺序，且当债务人对债权人负担多项债务种类相同的，债务人给付不足以或有可能不足以清偿全部债务的，债权人亦有权决定各项债务的具体清偿或扣收顺序。如果账户中款项的货币与借款货币不一致，债权人有权按扣收当日债权人公布的中间价折算成借款货币扣收，本款约定的任何账户若涉及理财产品或结构性存款等产品，债务人在此一并授权债权人有权直接代为发起相关产品赎回申请或采取其他必要措施，以确保债权人顺利扣收上述款项，债务人应提供一切必要配合，如果债务人有意变更，须与债权人协商一致。",
         "is_risk": true,
-        "level": "高",
+        "level": "中",
         "risk_type": "格式条款",
         "rule_id": "",
         "annotator_note": "概括授权扣划、决定清偿顺序、代赎回理财",
-        "sampled_by": "flagged"
+        "sampled_by": "flagged",
+        "reviewed": true,
+        "reviewer_agreed": false
       },
       {
         "index": 60,
@@ -1951,7 +2359,9 @@
         "risk_type": "费用",
         "rule_id": "",
         "annotator_note": "提前还款需申请并经同意",
-        "sampled_by": "flagged"
+        "sampled_by": "flagged",
+        "reviewed": true,
+        "reviewer_agreed": true
       },
       {
         "index": 61,
@@ -1961,7 +2371,9 @@
         "risk_type": "利率",
         "rule_id": "",
         "annotator_note": "逾期罚息并计复利",
-        "sampled_by": "flagged"
+        "sampled_by": "flagged",
+        "reviewed": true,
+        "reviewer_agreed": true
       },
       {
         "index": 72,
@@ -1971,7 +2383,9 @@
         "risk_type": "个人信息",
         "rule_id": "",
         "annotator_note": "概括授权征信报送",
-        "sampled_by": "flagged"
+        "sampled_by": "flagged",
+        "reviewed": true,
+        "reviewer_agreed": true
       },
       {
         "index": 73,
@@ -1981,7 +2395,9 @@
         "risk_type": "个人信息",
         "rule_id": "",
         "annotator_note": "违约失信信息可向媒体披露",
-        "sampled_by": "flagged"
+        "sampled_by": "flagged",
+        "reviewed": true,
+        "reviewer_agreed": true
       },
       {
         "index": 79,
@@ -1991,7 +2407,9 @@
         "risk_type": "免除",
         "rule_id": "",
         "annotator_note": "提前收贷不就损失负责",
-        "sampled_by": "flagged"
+        "sampled_by": "flagged",
+        "reviewed": true,
+        "reviewer_agreed": true
       },
       {
         "index": 80,
@@ -2001,17 +2419,21 @@
         "risk_type": "",
         "rule_id": "",
         "annotator_note": "",
-        "sampled_by": "random"
+        "sampled_by": "random",
+        "reviewed": false,
+        "reviewer_agreed": null
       },
       {
         "index": 92,
         "text": "九、本合同立约各方同意，债权人有权在任何时候将本合同项下全部或部分的借贷债权以及相关的担保权益转让给第三方（或设立信托等特殊目的载体）而无须经过其他立约各方的同意。债权人转让本合同项下的借贷债权及担保权益的（或设立信托等特殊目的载体），债权人在本合同项下的权利和义务一并由受让方承接，其他立约各方仍应承担本合同项下的所有义务。债权人将通过全国性媒体、债权人网站等渠道发布公告或按本合同第十二条约定的其他方式通知其他立约各方，通知发出后即视为受让方与债务人进行了确认，债权转入方无需与债务人重新签订债权债务确认协议，其他立约各方仍应承担本合同项下的所有义务和担保责任。债权人有权接受债权受让人委托作为信贷管理人按照本合同的约定进行催收、贷后管理等委托事项，并根据征信管理要求，在借款结清前，履行征信报送义务。未经债权人书面同意的，担保人（如有）不得将其在本合同项下的任何权利、义务转让给其他方。",
         "is_risk": true,
-        "level": "低",
+        "level": "中",
         "risk_type": "格式条款",
         "rule_id": "",
         "annotator_note": "债权转让无需同意，公告即视为确认",
-        "sampled_by": "flagged"
+        "sampled_by": "flagged",
+        "reviewed": true,
+        "reviewer_agreed": false
       },
       {
         "index": 93,
@@ -2021,7 +2443,9 @@
         "risk_type": "",
         "rule_id": "",
         "annotator_note": "",
-        "sampled_by": "flagged"
+        "sampled_by": "flagged",
+        "reviewed": false,
+        "reviewer_agreed": null
       },
       {
         "index": 94,
@@ -2031,7 +2455,9 @@
         "risk_type": "",
         "rule_id": "",
         "annotator_note": "",
-        "sampled_by": "flagged"
+        "sampled_by": "flagged",
+        "reviewed": false,
+        "reviewer_agreed": null
       },
       {
         "index": 96,
@@ -2041,7 +2467,9 @@
         "risk_type": "",
         "rule_id": "",
         "annotator_note": "",
-        "sampled_by": "random"
+        "sampled_by": "random",
+        "reviewed": false,
+        "reviewer_agreed": null
       },
       {
         "index": 112,
@@ -2051,7 +2479,9 @@
         "risk_type": "",
         "rule_id": "",
         "annotator_note": "",
-        "sampled_by": "flagged"
+        "sampled_by": "flagged",
+        "reviewed": false,
+        "reviewer_agreed": null
       },
       {
         "index": 113,
@@ -2061,7 +2491,9 @@
         "risk_type": "违约金",
         "rule_id": "",
         "annotator_note": "违约金之外另赔实际损失",
-        "sampled_by": "flagged"
+        "sampled_by": "flagged",
+        "reviewed": true,
+        "reviewer_agreed": true
       },
       {
         "index": 116,
@@ -2071,7 +2503,9 @@
         "risk_type": "个人信息",
         "rule_id": "",
         "annotator_note": "失信信息报送与联合惩戒",
-        "sampled_by": "flagged"
+        "sampled_by": "flagged",
+        "reviewed": true,
+        "reviewer_agreed": true
       },
       {
         "index": 117,
@@ -2081,7 +2515,9 @@
         "risk_type": "",
         "rule_id": "",
         "annotator_note": "",
-        "sampled_by": "flagged"
+        "sampled_by": "flagged",
+        "reviewed": false,
+        "reviewer_agreed": null
       },
       {
         "index": 118,
@@ -2091,7 +2527,9 @@
         "risk_type": "违约金",
         "rule_id": "",
         "annotator_note": "重复计收时按较高标准执行",
-        "sampled_by": "flagged"
+        "sampled_by": "flagged",
+        "reviewed": true,
+        "reviewer_agreed": true
       },
       {
         "index": 119,
@@ -2101,17 +2539,21 @@
         "risk_type": "",
         "rule_id": "",
         "annotator_note": "",
-        "sampled_by": "flagged"
+        "sampled_by": "flagged",
+        "reviewed": false,
+        "reviewer_agreed": null
       },
       {
         "index": 120,
         "text": "一、债务人同意并确认本合同第十五条特别约定条款一中记载的地址为本合同项下通知事项以及发生纠纷时相关诉讼（仲裁）、公证等法律文书（包括但不限于签约各方的各类通知、文件；法院或仲裁庭送达的起诉状（或仲裁申请书）及证据、传票、应诉通知书、举证通知书、开庭通知书、支付令、判决书（裁决书）、裁定书、调解书、执行通知书、限期履行通知书等诉讼或仲裁审理、实现担保物权程序以及执行阶段法律文书；公证机构送达的各类通知和法律文书）的有效送达地址，并进一步同意债权人、公证机构、法院等司法机关以及其他通知和法律文书送达人均有权选择纸质或电子方式送达，其中，电子送达方式包括但不限于电子邮箱、中国审判流程信息公开网、全国统一送达平台、地方性或专门性的法院网络服务平台以及送达人的电子网络平台、电子APP等。",
         "is_risk": true,
-        "level": "中",
+        "level": "低",
         "risk_type": "格式条款",
         "rule_id": "",
         "annotator_note": "概括同意电子送达诉讼文书",
-        "sampled_by": "flagged"
+        "sampled_by": "flagged",
+        "reviewed": true,
+        "reviewer_agreed": false
       },
       {
         "index": 121,
@@ -2121,7 +2563,9 @@
         "risk_type": "格式条款",
         "rule_id": "",
         "annotator_note": "送达地址适用于全部阶段",
-        "sampled_by": "flagged"
+        "sampled_by": "flagged",
+        "reviewed": true,
+        "reviewer_agreed": true
       },
       {
         "index": 122,
@@ -2131,27 +2575,33 @@
         "risk_type": "",
         "rule_id": "",
         "annotator_note": "",
-        "sampled_by": "flagged"
+        "sampled_by": "flagged",
+        "reviewed": false,
+        "reviewer_agreed": null
       },
       {
         "index": 126,
         "text": "四、因债务人提供或确认的送达地址不准确、不真实，或送达地址变更后未及时通知对方和仲裁机构、人民法院、公证机构导致无法实际送达的，债务人应自行承担相应法律后果，并视为已有效送达",
         "is_risk": true,
-        "level": "中",
+        "level": "低",
         "risk_type": "格式条款",
         "rule_id": "",
         "annotator_note": "地址不准确后果自负并视为送达",
-        "sampled_by": "flagged"
+        "sampled_by": "flagged",
+        "reviewed": true,
+        "reviewer_agreed": false
       },
       {
         "index": 130,
         "text": "五、债权人以合同载明的住所地为送达地址。债权人在其网站、网上银行、电话银行或营业网点发布公告的方式发送通知的，以公告发布之日视为送达日。债权人在任何情况下均无需对邮递、传真、电话或任何其他通讯系统所出现的任何传送失误、缺漏或延迟承担任何责任。",
         "is_risk": true,
-        "level": "中",
+        "level": "低",
         "risk_type": "免除",
         "rule_id": "",
         "annotator_note": "公告送达即生效且通讯失误概不负责",
-        "sampled_by": "flagged"
+        "sampled_by": "flagged",
+        "reviewed": true,
+        "reviewer_agreed": false
       },
       {
         "index": 131,
@@ -2161,7 +2611,9 @@
         "risk_type": "",
         "rule_id": "",
         "annotator_note": "",
-        "sampled_by": "flagged"
+        "sampled_by": "flagged",
+        "reviewed": false,
+        "reviewer_agreed": null
       },
       {
         "index": 135,
@@ -2171,7 +2623,9 @@
         "risk_type": "争议",
         "rule_id": "",
         "annotator_note": "仲裁终局并约定专递即视为送达",
-        "sampled_by": "flagged"
+        "sampled_by": "flagged",
+        "reviewed": true,
+        "reviewer_agreed": true
       },
       {
         "index": 137,
@@ -2181,7 +2635,9 @@
         "risk_type": "",
         "rule_id": "",
         "annotator_note": "",
-        "sampled_by": "flagged"
+        "sampled_by": "flagged",
+        "reviewed": false,
+        "reviewer_agreed": null
       },
       {
         "index": 139,
@@ -2191,7 +2647,9 @@
         "risk_type": "解除",
         "rule_id": "",
         "annotator_note": "政策变更可单方终止并宣布提前到期",
-        "sampled_by": "flagged"
+        "sampled_by": "flagged",
+        "reviewed": true,
+        "reviewer_agreed": true
       },
       {
         "index": 140,
@@ -2201,17 +2659,21 @@
         "risk_type": "",
         "rule_id": "",
         "annotator_note": "",
-        "sampled_by": "flagged"
+        "sampled_by": "flagged",
+        "reviewed": false,
+        "reviewer_agreed": null
       },
       {
         "index": 141,
         "text": "五、债权人有权根据经营管理需要授权或委托兴业银行其他分支机构履行本合同项下权利和义务（包括但不限于授权或委托兴业银行其他分支机构签订相关合同等），或将本合同项下贷款划归兴业银行其他分支机构承接管理，债务人对此表示认可，债权人的上述行为无需另行征得债务人同意。",
         "is_risk": true,
-        "level": "中",
+        "level": "低",
         "risk_type": "格式条款",
         "rule_id": "",
         "annotator_note": "可授权其他分支机构履行且无需同意",
-        "sampled_by": "flagged"
+        "sampled_by": "flagged",
+        "reviewed": true,
+        "reviewer_agreed": false
       },
       {
         "index": 142,
@@ -2221,7 +2683,9 @@
         "risk_type": "格式条款",
         "rule_id": "",
         "annotator_note": "可单方调减或取消未使用额度",
-        "sampled_by": "flagged"
+        "sampled_by": "flagged",
+        "reviewed": true,
+        "reviewer_agreed": true
       },
       {
         "index": 163,
@@ -2231,7 +2695,9 @@
         "risk_type": "",
         "rule_id": "",
         "annotator_note": "",
-        "sampled_by": "flagged"
+        "sampled_by": "flagged",
+        "reviewed": false,
+        "reviewer_agreed": null
       },
       {
         "index": 164,
@@ -2241,7 +2707,9 @@
         "risk_type": "利率",
         "rule_id": "",
         "annotator_note": "罚息上浮比例空白，待填",
-        "sampled_by": "flagged"
+        "sampled_by": "flagged",
+        "reviewed": true,
+        "reviewer_agreed": true
       },
       {
         "index": 173,
@@ -2251,7 +2719,9 @@
         "risk_type": "费用",
         "rule_id": "",
         "annotator_note": "提前还款按比例收取违约金",
-        "sampled_by": "flagged"
+        "sampled_by": "flagged",
+        "reviewed": true,
+        "reviewer_agreed": true
       },
       {
         "index": 177,
@@ -2261,27 +2731,33 @@
         "risk_type": "违约金",
         "rule_id": "",
         "annotator_note": "其他违约行为按借款金额比例计违约金",
-        "sampled_by": "flagged"
+        "sampled_by": "flagged",
+        "reviewed": true,
+        "reviewer_agreed": true
       },
       {
         "index": 178,
         "text": "八、债务人需按照本合同相关规定及时足额偿还借款。若债务人约定还款账户中款项不足以扣收的，债务人授权债权人无须经过司法程序在本合同规定的还款日，按以下第 种方式扣款。壹、直接从债务人开立在债权人处和兴业银行所有分支机构及子公司的任何账户中扣收款项，包括但不限于借款本息（含本金、利息、罚息、复利）、违约金、损害赔偿金、贷款人实现债权的费用等。贰、其他",
         "is_risk": true,
-        "level": "高",
+        "level": "中",
         "risk_type": "格式条款",
         "rule_id": "",
         "annotator_note": "概括授权从所有账户直接扣收",
-        "sampled_by": "flagged"
+        "sampled_by": "flagged",
+        "reviewed": true,
+        "reviewer_agreed": false
       },
       {
         "index": 179,
         "text": "九、当债权人依照本合同的约定提前收贷时，债务人授权债权人采取以下第种措施，而无须为正当行使上述权利所引起的任何损失负责壹、直接从债务人开立在债权人处和兴业银行所有分支机构及子公司的任何账户中扣收款项，包括但不限于借款本息（含本金、利息、罚息、复利）、违约金、损害赔偿金、贷款人实现债权的费用等，或行使担保权。贰、其他",
         "is_risk": true,
-        "level": "高",
+        "level": "中",
         "risk_type": "格式条款",
         "rule_id": "",
         "annotator_note": "提前收贷可直接扣划且不承担损失",
-        "sampled_by": "flagged"
+        "sampled_by": "flagged",
+        "reviewed": true,
+        "reviewer_agreed": false
       },
       {
         "index": 182,
@@ -2291,18 +2767,26 @@
         "risk_type": "",
         "rule_id": "",
         "annotator_note": "",
-        "sampled_by": "random"
+        "sampled_by": "random",
+        "reviewed": false,
+        "reviewer_agreed": null
       }
     ],
     "annotation": {
-      "method": "AI 预标注（助手）+ 人工复核待确认",
+      "method": "AI 预标注（助手）+ AI 逐条复核 144/439 条（非人工金标）",
       "rubric": "data/evalset_real/ANNOTATION_RUBRIC.md"
+    },
+    "review": {
+      "reviewed": 28,
+      "agreed": 18,
+      "total": 47,
+      "method": "AI 预标注 + 逐条复核（同意/改判）"
     }
   },
   "real_loan_03.docx": {
     "contract_type": "loan",
     "clause_count": 100,
-    "risk_clauses": 16,
+    "risk_clauses": 14,
     "sampling": {
       "method": "stratified",
       "flagged_all": 28,
@@ -2321,7 +2805,9 @@
         "risk_type": "",
         "rule_id": "",
         "annotator_note": "",
-        "sampled_by": "flagged"
+        "sampled_by": "flagged",
+        "reviewed": false,
+        "reviewer_agreed": null
       },
       {
         "index": 7,
@@ -2331,7 +2817,9 @@
         "risk_type": "",
         "rule_id": "",
         "annotator_note": "",
-        "sampled_by": "flagged"
+        "sampled_by": "flagged",
+        "reviewed": false,
+        "reviewer_agreed": null
       },
       {
         "index": 9,
@@ -2341,7 +2829,9 @@
         "risk_type": "利率",
         "rule_id": "",
         "annotator_note": "按360天折算日利率",
-        "sampled_by": "flagged"
+        "sampled_by": "flagged",
+        "reviewed": true,
+        "reviewer_agreed": true
       },
       {
         "index": 11,
@@ -2351,17 +2841,21 @@
         "risk_type": "",
         "rule_id": "",
         "annotator_note": "",
-        "sampled_by": "flagged"
+        "sampled_by": "flagged",
+        "reviewed": false,
+        "reviewer_agreed": null
       },
       {
         "index": 13,
         "text": "（三）资金支付。本合同项下贷款资金采用下列第 种方式支付。1.本合同项下贷款资金采用借款人自主支付的方式，贷款人将贷款资金划入借款人指定的个人银行结算账户，户名： ，账号 。由借款人自主支付给符合本合同约定用途的借款人交易对手。2.本合同项下贷款资金采用贷款人受托支付的方式，贷款人将贷款资金划入借款人指定的符合本合同约定用途的交易对手银行结算账户，户名： ，账号 。如贷款资金无法正常划入借款人指定的交易对手银行结算账户的，则以线下约定的汇划资金账户为准。上述账户信息如有变更，借款人须在贷款人划转资金前提前5个工作日以书面形式通知贷款人并办理相应的变更手续，否则因此导致的一切后果由借款人自行承担。因贷款资金划付产生的费用由借款人承担，除贷款人的过错外，错划、无法划入指定账户产生的法律后果均由借款人承担，不影响借款人履行本合同项下的所有义务。",
         "is_risk": true,
-        "level": "中",
+        "level": "低",
         "risk_type": "格式条款",
         "rule_id": "",
         "annotator_note": "错划等后果除贷款人过错外由借款人承担",
-        "sampled_by": "flagged"
+        "sampled_by": "flagged",
+        "reviewed": true,
+        "reviewer_agreed": false
       },
       {
         "index": 14,
@@ -2371,7 +2865,9 @@
         "risk_type": "",
         "rule_id": "",
         "annotator_note": "",
-        "sampled_by": "random"
+        "sampled_by": "random",
+        "reviewed": false,
+        "reviewer_agreed": null
       },
       {
         "index": 15,
@@ -2381,27 +2877,33 @@
         "risk_type": "",
         "rule_id": "",
         "annotator_note": "",
-        "sampled_by": "flagged"
+        "sampled_by": "flagged",
+        "reviewed": false,
+        "reviewer_agreed": null
       },
       {
         "index": 18,
         "text": "（四）为及时偿还贷款本息，借款人应在贷款人处开立账户，户名： ，账号： ，作为本合同项下借款的指定还款账户。上述账户信息如有变更，借款人须在贷款人划转资金前提前5个工作日以书面形式通知贷款人并办理相应的变更手续，否则因此导致的一切后果由借款人自行承担。",
-        "is_risk": true,
-        "level": "低",
-        "risk_type": "格式条款",
+        "is_risk": false,
+        "level": "无",
+        "risk_type": "",
         "rule_id": "",
         "annotator_note": "账户变更未及时通知后果自负",
-        "sampled_by": "flagged"
+        "sampled_by": "flagged",
+        "reviewed": true,
+        "reviewer_agreed": false
       },
       {
         "index": 20,
         "text": "（六）贷款发生逾期时，贷款人有权对包括上述还款账户在内借款人在贷款机构及其辖内的分支机构开立的任一银行账户进行止付或者直接扣划所欠款项，包括但不限于贷款本金、利息、复息、罚息及其他相关费用等。",
         "is_risk": true,
-        "level": "高",
+        "level": "中",
         "risk_type": "格式条款",
         "rule_id": "",
         "annotator_note": "逾期可对任一账户止付或直接扣划",
-        "sampled_by": "flagged"
+        "sampled_by": "flagged",
+        "reviewed": true,
+        "reviewer_agreed": false
       },
       {
         "index": 24,
@@ -2411,7 +2913,9 @@
         "risk_type": "",
         "rule_id": "",
         "annotator_note": "",
-        "sampled_by": "flagged"
+        "sampled_by": "flagged",
+        "reviewed": false,
+        "reviewer_agreed": null
       },
       {
         "index": 25,
@@ -2421,7 +2925,9 @@
         "risk_type": "",
         "rule_id": "",
         "annotator_note": "",
-        "sampled_by": "flagged"
+        "sampled_by": "flagged",
+        "reviewed": false,
+        "reviewer_agreed": null
       },
       {
         "index": 26,
@@ -2431,7 +2937,9 @@
         "risk_type": "",
         "rule_id": "",
         "annotator_note": "",
-        "sampled_by": "flagged"
+        "sampled_by": "flagged",
+        "reviewed": false,
+        "reviewer_agreed": null
       },
       {
         "index": 27,
@@ -2441,7 +2949,9 @@
         "risk_type": "",
         "rule_id": "",
         "annotator_note": "",
-        "sampled_by": "flagged"
+        "sampled_by": "flagged",
+        "reviewed": false,
+        "reviewer_agreed": null
       },
       {
         "index": 28,
@@ -2451,7 +2961,9 @@
         "risk_type": "",
         "rule_id": "",
         "annotator_note": "",
-        "sampled_by": "flagged"
+        "sampled_by": "flagged",
+        "reviewed": false,
+        "reviewer_agreed": null
       },
       {
         "index": 33,
@@ -2461,7 +2973,9 @@
         "risk_type": "",
         "rule_id": "",
         "annotator_note": "",
-        "sampled_by": "random"
+        "sampled_by": "random",
+        "reviewed": false,
+        "reviewer_agreed": null
       },
       {
         "index": 35,
@@ -2471,7 +2985,9 @@
         "risk_type": "",
         "rule_id": "",
         "annotator_note": "",
-        "sampled_by": "flagged"
+        "sampled_by": "flagged",
+        "reviewed": false,
+        "reviewer_agreed": null
       },
       {
         "index": 38,
@@ -2481,7 +2997,9 @@
         "risk_type": "",
         "rule_id": "",
         "annotator_note": "",
-        "sampled_by": "flagged"
+        "sampled_by": "flagged",
+        "reviewed": false,
+        "reviewer_agreed": null
       },
       {
         "index": 45,
@@ -2491,7 +3009,9 @@
         "risk_type": "",
         "rule_id": "",
         "annotator_note": "",
-        "sampled_by": "flagged"
+        "sampled_by": "flagged",
+        "reviewed": false,
+        "reviewer_agreed": null
       },
       {
         "index": 58,
@@ -2501,7 +3021,9 @@
         "risk_type": "",
         "rule_id": "",
         "annotator_note": "",
-        "sampled_by": "flagged"
+        "sampled_by": "flagged",
+        "reviewed": false,
+        "reviewer_agreed": null
       },
       {
         "index": 60,
@@ -2511,7 +3033,9 @@
         "risk_type": "格式条款",
         "rule_id": "",
         "annotator_note": "宣布提前到期并委托扣划",
-        "sampled_by": "flagged"
+        "sampled_by": "flagged",
+        "reviewed": true,
+        "reviewer_agreed": true
       },
       {
         "index": 64,
@@ -2521,7 +3045,9 @@
         "risk_type": "利率",
         "rule_id": "",
         "annotator_note": "逾期与挪用罚息并计复利",
-        "sampled_by": "flagged"
+        "sampled_by": "flagged",
+        "reviewed": true,
+        "reviewer_agreed": true
       },
       {
         "index": 65,
@@ -2531,7 +3057,9 @@
         "risk_type": "免除",
         "rule_id": "",
         "annotator_note": "政策调控等原因暂停放款不担责",
-        "sampled_by": "flagged"
+        "sampled_by": "flagged",
+        "reviewed": true,
+        "reviewer_agreed": true
       },
       {
         "index": 66,
@@ -2541,17 +3069,21 @@
         "risk_type": "",
         "rule_id": "",
         "annotator_note": "",
-        "sampled_by": "random"
+        "sampled_by": "random",
+        "reviewed": false,
+        "reviewer_agreed": null
       },
       {
         "index": 69,
         "text": "（三）贷款人收回到期贷款本息或依约提前收回贷款本息，可直接从借款人在贷款人（包括同一法人主体所属的其它分支机构）处开立的任一账户中止付、扣划相应款项用于偿还贷款本息及费用。",
         "is_risk": true,
-        "level": "高",
+        "level": "中",
         "risk_type": "格式条款",
         "rule_id": "",
         "annotator_note": "可对任一账户止付扣划",
-        "sampled_by": "flagged"
+        "sampled_by": "flagged",
+        "reviewed": true,
+        "reviewer_agreed": false
       },
       {
         "index": 71,
@@ -2561,17 +3093,21 @@
         "risk_type": "个人信息",
         "rule_id": "",
         "annotator_note": "概括授权征信查询与使用",
-        "sampled_by": "random"
+        "sampled_by": "random",
+        "reviewed": true,
+        "reviewer_agreed": true
       },
       {
         "index": 76,
         "text": "第十二条 免责条款贷款人软（硬）件系统出现下列任一状况而无法正常运作，致使无法向借款人提供本合同项下服务的，贷款人均不承担任何违约或赔偿责任，该等状况包括但不限于",
         "is_risk": true,
-        "level": "中",
+        "level": "低",
         "risk_type": "免除",
         "rule_id": "",
         "annotator_note": "系统故障导致无法服务不承担违约责任",
-        "sampled_by": "flagged"
+        "sampled_by": "flagged",
+        "reviewed": true,
+        "reviewer_agreed": false
       },
       {
         "index": 82,
@@ -2581,27 +3117,33 @@
         "risk_type": "",
         "rule_id": "",
         "annotator_note": "",
-        "sampled_by": "flagged"
+        "sampled_by": "flagged",
+        "reviewed": false,
+        "reviewer_agreed": null
       },
       {
         "index": 83,
         "text": "（一）本合同项下各类通知以及有权机构作出的诉讼及仲裁等法律文书应以书面、手机短信的形式发送至本合同所列明的合同当事方的地址、手机号码。与本合同有关的各类通知及文书如以手机短信的方式发出的，则在发出后即视为送达；如以快递的方式发出的，在快递寄出之日（含）起三日即视为送达；如采用专人递送的方式发出的，则在交付后即视为送达，若借款人拒绝接收的，送达人采用拍照或录像方式记录送达过程的即视为送达；司法机关按上述信件地址送达信件、调解书、裁定书、判决书等法律文书，若无人签收或拒收的，则文书退回之日视为送达，并由借款人承担后果。",
         "is_risk": true,
-        "level": "高",
+        "level": "低",
         "risk_type": "格式条款",
         "rule_id": "",
         "annotator_note": "短信发出即视为送达，司法文书退回即送达",
-        "sampled_by": "flagged"
+        "sampled_by": "flagged",
+        "reviewed": true,
+        "reviewer_agreed": false
       },
       {
         "index": 85,
         "text": "（三）因合同当事方提供或者确认的联系方式不准确、拒不提供联系方式、联系方式变更未及时通知贷款人、合同当事方或其指定的代收人拒绝签收，导致通知及法律文书未能被实际接收的，一切法律责任和后果均由合同当事方自行承担。",
         "is_risk": true,
-        "level": "中",
+        "level": "低",
         "risk_type": "格式条款",
         "rule_id": "",
         "annotator_note": "联系方式不准确等后果由当事人承担",
-        "sampled_by": "flagged"
+        "sampled_by": "flagged",
+        "reviewed": true,
+        "reviewer_agreed": false
       },
       {
         "index": 91,
@@ -2611,7 +3153,9 @@
         "risk_type": "格式条款",
         "rule_id": "",
         "annotator_note": "系统维护可无须提前通知暂停服务",
-        "sampled_by": "flagged"
+        "sampled_by": "flagged",
+        "reviewed": true,
+        "reviewer_agreed": true
       },
       {
         "index": 92,
@@ -2621,38 +3165,50 @@
         "risk_type": "免除",
         "rule_id": "",
         "annotator_note": "身份要素交易视为本人，行动前损失不担责",
-        "sampled_by": "flagged"
+        "sampled_by": "flagged",
+        "reviewed": true,
+        "reviewer_agreed": true
       },
       {
         "index": 94,
         "text": "（七）本合同生效后，如因法律、法规、规章发生变化，或人民银行、金融监督管理局等监管机构的要求发生变化，或因其他情势变更需要变更合同，贷款人将通过本合同第十三条约定的方式向借款人发送合同变更征询意见通知，合同变更征询期为征询意见通知发出后的10个工作日。借款人应在合同变更征询期内按征询意见通知约定的方式明确回复意见；借款人在合同变更征询期内不回复意见、回复意见或意思表示不明确的，视为借款人同意合同变更。借款人同意变更的，变更后的合同自征询期满后生效。借款人不同意合同变更的，应在征询期内停止使用贷款并归还全部贷款本息。借款人不同意变更也未归还贷款的，贷款人有权宣布贷款提前到期或解除合同。",
         "is_risk": true,
-        "level": "高",
+        "level": "中",
         "risk_type": "格式条款",
         "rule_id": "",
         "annotator_note": "征询期内不回复视为同意合同变更",
-        "sampled_by": "flagged"
+        "sampled_by": "flagged",
+        "reviewed": true,
+        "reviewer_agreed": false
       },
       {
         "index": 95,
         "text": "（八）合同最终以浙江农商银行系统留存的电子合同为准。",
-        "is_risk": true,
-        "level": "中",
-        "risk_type": "格式条款",
+        "is_risk": false,
+        "level": "无",
+        "risk_type": "",
         "rule_id": "",
         "annotator_note": "以银行系统留存电子合同为准",
-        "sampled_by": "random"
+        "sampled_by": "random",
+        "reviewed": true,
+        "reviewer_agreed": false
       }
     ],
     "annotation": {
-      "method": "AI 预标注（助手）+ 人工复核待确认",
+      "method": "AI 预标注（助手）+ AI 逐条复核 144/439 条（非人工金标）",
       "rubric": "data/evalset_real/ANNOTATION_RUBRIC.md"
+    },
+    "review": {
+      "reviewed": 16,
+      "agreed": 7,
+      "total": 33,
+      "method": "AI 预标注 + 逐条复核（同意/改判）"
     }
   },
   "real_loan_04.docx": {
     "contract_type": "loan",
     "clause_count": 69,
-    "risk_clauses": 13,
+    "risk_clauses": 11,
     "sampling": {
       "method": "stratified",
       "flagged_all": 21,
@@ -2671,7 +3227,9 @@
         "risk_type": "",
         "rule_id": "",
         "annotator_note": "",
-        "sampled_by": "flagged"
+        "sampled_by": "flagged",
+        "reviewed": false,
+        "reviewer_agreed": null
       },
       {
         "index": 12,
@@ -2681,17 +3239,21 @@
         "risk_type": "",
         "rule_id": "",
         "annotator_note": "",
-        "sampled_by": "random"
+        "sampled_by": "random",
+        "reviewed": false,
+        "reviewer_agreed": null
       },
       {
         "index": 13,
         "text": "2.1甲方应承担如下还款义务（1）甲方应于本合同约定贷款的每期还款日中午12：00（北京时间）前，将当期应偿还的贷款本息足额存入还款账户，并不可撤销地授权乙方于当期还款日直接从该账户划收相应款项。还款账户被有权机关冻结时，甲方应及时提供其他账户作为新的还款账户并按时足额还款；（2）若发生逾期还款，甲方需按本协议约定向贷款人支付逾期罚息；（3）若甲方未按本合同约定用途使用贷款，乙方有权按中国人民银行的规定对甲方加收罚息，挪用贷款罚息利率为贷款利率的1.5倍。（4） 若发生提前还款，甲方需按本协议约定向贷款人支付提前还款违约金。",
-        "is_risk": true,
-        "level": "中",
-        "risk_type": "格式条款",
+        "is_risk": false,
+        "level": "无",
+        "risk_type": "",
         "rule_id": "",
         "annotator_note": "不可撤销授权划收，挪用罚息1.5倍",
-        "sampled_by": "flagged"
+        "sampled_by": "flagged",
+        "reviewed": true,
+        "reviewer_agreed": false
       },
       {
         "index": 16,
@@ -2701,7 +3263,9 @@
         "risk_type": "",
         "rule_id": "",
         "annotator_note": "",
-        "sampled_by": "flagged"
+        "sampled_by": "flagged",
+        "reviewed": false,
+        "reviewer_agreed": null
       },
       {
         "index": 17,
@@ -2711,7 +3275,9 @@
         "risk_type": "",
         "rule_id": "",
         "annotator_note": "",
-        "sampled_by": "flagged"
+        "sampled_by": "flagged",
+        "reviewed": false,
+        "reviewer_agreed": null
       },
       {
         "index": 18,
@@ -2721,17 +3287,21 @@
         "risk_type": "",
         "rule_id": "",
         "annotator_note": "",
-        "sampled_by": "flagged"
+        "sampled_by": "flagged",
+        "reviewed": false,
+        "reviewer_agreed": null
       },
       {
         "index": 19,
         "text": "3.3就逾期部分，从逾期之日起按照逾期贷款罚息利率按日计收利息，直至清偿本息为止，并对未能按时支付的利息，按逾期贷款罚息利率计收复利。其中逾期贷款罚息利率为贷款利率的1.5倍。",
-        "is_risk": true,
-        "level": "中",
-        "risk_type": "利率",
+        "is_risk": false,
+        "level": "无",
+        "risk_type": "",
         "rule_id": "",
         "annotator_note": "逾期罚息按1.5倍并计复利",
-        "sampled_by": "flagged"
+        "sampled_by": "flagged",
+        "reviewed": true,
+        "reviewer_agreed": false
       },
       {
         "index": 20,
@@ -2741,17 +3311,21 @@
         "risk_type": "",
         "rule_id": "",
         "annotator_note": "",
-        "sampled_by": "flagged"
+        "sampled_by": "flagged",
+        "reviewed": false,
+        "reviewer_agreed": null
       },
       {
         "index": 23,
         "text": "3.7就每笔贷款的偿还，甲、乙双方同意遵循先还息后还本的原则，乙方按照“费用（指由乙方先行垫付的实现债权的各项费用，包括但不限于诉讼费、仲裁费、律师费、差旅费、评估费、拍卖或变卖费、过户费、保全费、公告费、执行费）—违约金（含补偿金、赔偿金）—逾期利息（含罚息、复利）—逾期本金—当期利息—当期本金”的顺序扣划甲方还入款项。如果甲方还款账户中的款项不足以支付本协议项下的到期应付款项，乙方有权决定费用、利息（包括罚息、复利）、本金的清偿顺序及比例，同时乙方有权随时从还款账户中划收甲方应付款项。",
         "is_risk": true,
-        "level": "高",
+        "level": "中",
         "risk_type": "格式条款",
         "rule_id": "",
         "annotator_note": "银行决定清偿顺序并可随时划收",
-        "sampled_by": "flagged"
+        "sampled_by": "flagged",
+        "reviewed": true,
+        "reviewer_agreed": false
       },
       {
         "index": 24,
@@ -2761,7 +3335,9 @@
         "risk_type": "",
         "rule_id": "",
         "annotator_note": "",
-        "sampled_by": "flagged"
+        "sampled_by": "flagged",
+        "reviewed": false,
+        "reviewer_agreed": null
       },
       {
         "index": 25,
@@ -2771,7 +3347,9 @@
         "risk_type": "费用",
         "rule_id": "",
         "annotator_note": "提前还款须经同意，不得部分提前",
-        "sampled_by": "flagged"
+        "sampled_by": "flagged",
+        "reviewed": true,
+        "reviewer_agreed": true
       },
       {
         "index": 26,
@@ -2781,7 +3359,9 @@
         "risk_type": "费用",
         "rule_id": "",
         "annotator_note": "提前还款按本金比例收取违约金",
-        "sampled_by": "flagged"
+        "sampled_by": "flagged",
+        "reviewed": true,
+        "reviewer_agreed": true
       },
       {
         "index": 27,
@@ -2791,7 +3371,9 @@
         "risk_type": "",
         "rule_id": "",
         "annotator_note": "",
-        "sampled_by": "flagged"
+        "sampled_by": "flagged",
+        "reviewed": false,
+        "reviewer_agreed": null
       },
       {
         "index": 29,
@@ -2801,7 +3383,9 @@
         "risk_type": "格式条款",
         "rule_id": "",
         "annotator_note": "要求借款人无犯罪记录，超出必要范围",
-        "sampled_by": "flagged"
+        "sampled_by": "flagged",
+        "reviewed": true,
+        "reviewer_agreed": true
       },
       {
         "index": 30,
@@ -2811,7 +3395,9 @@
         "risk_type": "",
         "rule_id": "",
         "annotator_note": "",
-        "sampled_by": "random"
+        "sampled_by": "random",
+        "reviewed": false,
+        "reviewer_agreed": null
       },
       {
         "index": 38,
@@ -2821,7 +3407,9 @@
         "risk_type": "格式条款",
         "rule_id": "",
         "annotator_note": "不利情形须三日内通知并按需提前清偿",
-        "sampled_by": "flagged"
+        "sampled_by": "flagged",
+        "reviewed": true,
+        "reviewer_agreed": true
       },
       {
         "index": 39,
@@ -2831,7 +3419,9 @@
         "risk_type": "格式条款",
         "rule_id": "",
         "annotator_note": "授权贷款人代理与受让方重签协议",
-        "sampled_by": "flagged"
+        "sampled_by": "flagged",
+        "reviewed": true,
+        "reviewer_agreed": true
       },
       {
         "index": 40,
@@ -2841,7 +3431,9 @@
         "risk_type": "个人信息",
         "rule_id": "",
         "annotator_note": "概括授权征信查询与报送",
-        "sampled_by": "flagged"
+        "sampled_by": "flagged",
+        "reviewed": true,
+        "reviewer_agreed": true
       },
       {
         "index": 45,
@@ -2851,7 +3443,9 @@
         "risk_type": "",
         "rule_id": "",
         "annotator_note": "",
-        "sampled_by": "flagged"
+        "sampled_by": "flagged",
+        "reviewed": false,
+        "reviewer_agreed": null
       },
       {
         "index": 49,
@@ -2861,7 +3455,9 @@
         "risk_type": "",
         "rule_id": "",
         "annotator_note": "",
-        "sampled_by": "flagged"
+        "sampled_by": "flagged",
+        "reviewed": false,
+        "reviewer_agreed": null
       },
       {
         "index": 54,
@@ -2871,17 +3467,21 @@
         "risk_type": "格式条款",
         "rule_id": "",
         "annotator_note": "违约情形含「银行认为影响安全」兜底",
-        "sampled_by": "random"
+        "sampled_by": "random",
+        "reviewed": true,
+        "reviewer_agreed": true
       },
       {
         "index": 55,
         "text": "8.2一旦发生本条约定的任一违约事件时，乙方有权分别或同时采取如下措施，甲方对此不表示任何异议（1） 要求甲方限期或立即纠正违约行为；（2） 按中国人民银行的规定或本协议约定计收罚息和复利，要求甲方支付违约金并承担损害赔偿责任；（3） 单方决定变更本协议约定的还款方式，甲方应当自收到乙方通知之日起按变更后的方式进行还款；（4） 宣布停止发放贷款，宣布本协议项下已发放贷款提前到期并要求甲方偿还乙方已发放的贷款及产生的本息及相关费用；（5） 无需通知即可直接扣收甲方在中信银行股份有限公司任意机构开立的任一账户内的存款，以清偿甲方在本协议项下的全部债务；（6） 行使根据法律法规等规定可获得的任何其他权利和救济措施。",
         "is_risk": true,
-        "level": "高",
+        "level": "中",
         "risk_type": "格式条款",
         "rule_id": "",
         "annotator_note": "可单方变更还款方式、无需通知扣收任一账户",
-        "sampled_by": "flagged"
+        "sampled_by": "flagged",
+        "reviewed": true,
+        "reviewer_agreed": false
       },
       {
         "index": 62,
@@ -2891,7 +3491,9 @@
         "risk_type": "",
         "rule_id": "",
         "annotator_note": "",
-        "sampled_by": "random"
+        "sampled_by": "random",
+        "reviewed": false,
+        "reviewer_agreed": null
       },
       {
         "index": 66,
@@ -2901,38 +3503,50 @@
         "risk_type": "",
         "rule_id": "",
         "annotator_note": "",
-        "sampled_by": "random"
+        "sampled_by": "random",
+        "reviewed": false,
+        "reviewer_agreed": null
       },
       {
         "index": 67,
         "text": "12.2通知与送达（1） 本协议项下的通知、要求、本协议所涉之债务催收、诉讼（仲裁）的法律文书或其他通信可按照甲方在乙方预留的通讯地址等联系方式进行交付或送达。（2） 甲方确认以在乙方预留的邮箱为联络邮箱，为双方之间及涉诉纠纷相关材料送达地址；并以预留的手机号码为联络手机号码及短信通知号码。就本协议项下乙方给予甲方的任何通知、要求、债务催收函或其他通信，其中电传、电话、传真、短信、电子邮件等一经发出即视为已送达；邮政信函于投寄之日起第三日即视为已送达；如派人专程送达，则甲方签收日视为送达，拒收的，送达人可采取拍照、录像方式记录送达过程，并将文书留置，亦视为送达。（3） 本款约定的地址、联系方式亦可适用于司法机关或仲裁机构向甲方发送相关（法律）文书，无人签收或甲方拒收的，则（法律）文书退回之日视为送达之日；如直接送达时甲方拒收的，送达人可采取拍照、录像方式记录送达过程，并将（法律）文书留置（如需），亦视为送达。甲方提供错误联系方式或未及时告知变更后联系方式的，导致（法律）文书未能送达或退回的，则（法律）文书退回之日视为送达之日。（4） 如果本协议所约定的甲方联络邮箱或者手机号码及其他联系方式需变更的，应在变更后三日内通知乙方,该等信息变更仅在乙方实际收到变更通知并给予甲方反馈确认后生效；在本协议项下债务进入诉讼或仲裁阶段后，则须以书面方式告知审理机关。否则按原联系方式发出的通知或其他文书，即使变更方没有收到，仍视为送达。",
         "is_risk": true,
-        "level": "高",
+        "level": "低",
         "risk_type": "格式条款",
         "rule_id": "",
         "annotator_note": "发出即视为送达，司法文书退回即送达",
-        "sampled_by": "flagged"
+        "sampled_by": "flagged",
+        "reviewed": true,
+        "reviewer_agreed": false
       },
       {
         "index": 68,
         "text": "12.3贷款发放后，甲方与用贷款所购买产品或服务的提供单位，就有关质量、条件、权属等事宜发生的任何纠纷均与乙方无关，本合同正常履行。乙方已采取加粗、加黑、突出显示等合理方式提请甲方注意本条款项下免除或限制其责任的条款，并按甲方要求对有关条款予以充分说明；甲乙双方对本条款内容的理解不存在异议。如甲方对本合同有疑问，请及时咨询，乙方咨询热线：40069-95558。甲方有权选择办理本业务或办理其他业务，但在本业务申请成功后即视为同意并接受本合同全部条款。",
         "is_risk": true,
-        "level": "中",
+        "level": "低",
         "risk_type": "免除",
         "rule_id": "",
         "annotator_note": "商品服务纠纷与银行无关，以加粗提示免责",
-        "sampled_by": "flagged"
+        "sampled_by": "flagged",
+        "reviewed": true,
+        "reviewer_agreed": false
       }
     ],
     "annotation": {
-      "method": "AI 预标注（助手）+ 人工复核待确认",
+      "method": "AI 预标注（助手）+ AI 逐条复核 144/439 条（非人工金标）",
       "rubric": "data/evalset_real/ANNOTATION_RUBRIC.md"
+    },
+    "review": {
+      "reviewed": 13,
+      "agreed": 7,
+      "total": 26,
+      "method": "AI 预标注 + 逐条复核（同意/改判）"
     }
   },
   "real_rent_01.docx": {
     "contract_type": "rent",
     "clause_count": 95,
-    "risk_clauses": 4,
+    "risk_clauses": 2,
     "sampling": {
       "method": "stratified",
       "flagged_all": 36,
@@ -2951,7 +3565,9 @@
         "risk_type": "",
         "rule_id": "",
         "annotator_note": "",
-        "sampled_by": "flagged"
+        "sampled_by": "flagged",
+        "reviewed": false,
+        "reviewer_agreed": null
       },
       {
         "index": 9,
@@ -2961,7 +3577,9 @@
         "risk_type": "",
         "rule_id": "",
         "annotator_note": "",
-        "sampled_by": "flagged"
+        "sampled_by": "flagged",
+        "reviewed": false,
+        "reviewer_agreed": null
       },
       {
         "index": 10,
@@ -2971,7 +3589,9 @@
         "risk_type": "",
         "rule_id": "",
         "annotator_note": "",
-        "sampled_by": "flagged"
+        "sampled_by": "flagged",
+        "reviewed": false,
+        "reviewer_agreed": null
       },
       {
         "index": 11,
@@ -2981,7 +3601,9 @@
         "risk_type": "",
         "rule_id": "",
         "annotator_note": "",
-        "sampled_by": "flagged"
+        "sampled_by": "flagged",
+        "reviewed": false,
+        "reviewer_agreed": null
       },
       {
         "index": 12,
@@ -2991,7 +3613,9 @@
         "risk_type": "",
         "rule_id": "",
         "annotator_note": "",
-        "sampled_by": "flagged"
+        "sampled_by": "flagged",
+        "reviewed": false,
+        "reviewer_agreed": null
       },
       {
         "index": 13,
@@ -3001,7 +3625,9 @@
         "risk_type": "",
         "rule_id": "",
         "annotator_note": "",
-        "sampled_by": "flagged"
+        "sampled_by": "flagged",
+        "reviewed": false,
+        "reviewer_agreed": null
       },
       {
         "index": 14,
@@ -3011,7 +3637,9 @@
         "risk_type": "",
         "rule_id": "",
         "annotator_note": "",
-        "sampled_by": "random"
+        "sampled_by": "random",
+        "reviewed": false,
+        "reviewer_agreed": null
       },
       {
         "index": 16,
@@ -3021,7 +3649,9 @@
         "risk_type": "",
         "rule_id": "",
         "annotator_note": "",
-        "sampled_by": "flagged"
+        "sampled_by": "flagged",
+        "reviewed": false,
+        "reviewer_agreed": null
       },
       {
         "index": 17,
@@ -3031,7 +3661,9 @@
         "risk_type": "",
         "rule_id": "",
         "annotator_note": "",
-        "sampled_by": "flagged"
+        "sampled_by": "flagged",
+        "reviewed": false,
+        "reviewer_agreed": null
       },
       {
         "index": 23,
@@ -3041,7 +3673,9 @@
         "risk_type": "",
         "rule_id": "",
         "annotator_note": "",
-        "sampled_by": "flagged"
+        "sampled_by": "flagged",
+        "reviewed": false,
+        "reviewer_agreed": null
       },
       {
         "index": 24,
@@ -3051,7 +3685,9 @@
         "risk_type": "",
         "rule_id": "",
         "annotator_note": "",
-        "sampled_by": "flagged"
+        "sampled_by": "flagged",
+        "reviewed": false,
+        "reviewer_agreed": null
       },
       {
         "index": 25,
@@ -3061,7 +3697,9 @@
         "risk_type": "",
         "rule_id": "",
         "annotator_note": "",
-        "sampled_by": "flagged"
+        "sampled_by": "flagged",
+        "reviewed": false,
+        "reviewer_agreed": null
       },
       {
         "index": 26,
@@ -3071,7 +3709,9 @@
         "risk_type": "",
         "rule_id": "",
         "annotator_note": "",
-        "sampled_by": "flagged"
+        "sampled_by": "flagged",
+        "reviewed": false,
+        "reviewer_agreed": null
       },
       {
         "index": 27,
@@ -3081,7 +3721,9 @@
         "risk_type": "",
         "rule_id": "",
         "annotator_note": "",
-        "sampled_by": "flagged"
+        "sampled_by": "flagged",
+        "reviewed": false,
+        "reviewer_agreed": null
       },
       {
         "index": 32,
@@ -3091,7 +3733,9 @@
         "risk_type": "",
         "rule_id": "",
         "annotator_note": "",
-        "sampled_by": "flagged"
+        "sampled_by": "flagged",
+        "reviewed": false,
+        "reviewer_agreed": null
       },
       {
         "index": 33,
@@ -3101,7 +3745,9 @@
         "risk_type": "",
         "rule_id": "",
         "annotator_note": "",
-        "sampled_by": "flagged"
+        "sampled_by": "flagged",
+        "reviewed": false,
+        "reviewer_agreed": null
       },
       {
         "index": 36,
@@ -3111,7 +3757,9 @@
         "risk_type": "",
         "rule_id": "",
         "annotator_note": "",
-        "sampled_by": "flagged"
+        "sampled_by": "flagged",
+        "reviewed": false,
+        "reviewer_agreed": null
       },
       {
         "index": 37,
@@ -3121,7 +3769,9 @@
         "risk_type": "",
         "rule_id": "",
         "annotator_note": "",
-        "sampled_by": "random"
+        "sampled_by": "random",
+        "reviewed": false,
+        "reviewer_agreed": null
       },
       {
         "index": 38,
@@ -3131,7 +3781,9 @@
         "risk_type": "",
         "rule_id": "",
         "annotator_note": "",
-        "sampled_by": "flagged"
+        "sampled_by": "flagged",
+        "reviewed": false,
+        "reviewer_agreed": null
       },
       {
         "index": 39,
@@ -3141,7 +3793,9 @@
         "risk_type": "",
         "rule_id": "",
         "annotator_note": "",
-        "sampled_by": "random"
+        "sampled_by": "random",
+        "reviewed": false,
+        "reviewer_agreed": null
       },
       {
         "index": 40,
@@ -3151,7 +3805,9 @@
         "risk_type": "",
         "rule_id": "",
         "annotator_note": "",
-        "sampled_by": "random"
+        "sampled_by": "random",
+        "reviewed": false,
+        "reviewer_agreed": null
       },
       {
         "index": 41,
@@ -3161,7 +3817,9 @@
         "risk_type": "",
         "rule_id": "",
         "annotator_note": "",
-        "sampled_by": "flagged"
+        "sampled_by": "flagged",
+        "reviewed": false,
+        "reviewer_agreed": null
       },
       {
         "index": 42,
@@ -3171,7 +3829,9 @@
         "risk_type": "",
         "rule_id": "",
         "annotator_note": "",
-        "sampled_by": "flagged"
+        "sampled_by": "flagged",
+        "reviewed": false,
+        "reviewer_agreed": null
       },
       {
         "index": 47,
@@ -3181,7 +3841,9 @@
         "risk_type": "",
         "rule_id": "",
         "annotator_note": "",
-        "sampled_by": "flagged"
+        "sampled_by": "flagged",
+        "reviewed": false,
+        "reviewer_agreed": null
       },
       {
         "index": 48,
@@ -3191,7 +3853,9 @@
         "risk_type": "",
         "rule_id": "",
         "annotator_note": "",
-        "sampled_by": "flagged"
+        "sampled_by": "flagged",
+        "reviewed": false,
+        "reviewer_agreed": null
       },
       {
         "index": 49,
@@ -3201,17 +3865,21 @@
         "risk_type": "",
         "rule_id": "",
         "annotator_note": "",
-        "sampled_by": "flagged"
+        "sampled_by": "flagged",
+        "reviewed": false,
+        "reviewer_agreed": null
       },
       {
         "index": 52,
         "text": "（二）甲方有权要求乙方出示身份证明。",
-        "is_risk": true,
-        "level": "低",
-        "risk_type": "个人信息",
+        "is_risk": false,
+        "level": "无",
+        "risk_type": "",
         "rule_id": "",
         "annotator_note": "出租人可要求承租人出示身份证明",
-        "sampled_by": "flagged"
+        "sampled_by": "flagged",
+        "reviewed": true,
+        "reviewer_agreed": false
       },
       {
         "index": 56,
@@ -3221,7 +3889,9 @@
         "risk_type": "",
         "rule_id": "",
         "annotator_note": "",
-        "sampled_by": "flagged"
+        "sampled_by": "flagged",
+        "reviewed": false,
+        "reviewer_agreed": null
       },
       {
         "index": 57,
@@ -3231,17 +3901,21 @@
         "risk_type": "",
         "rule_id": "",
         "annotator_note": "",
-        "sampled_by": "flagged"
+        "sampled_by": "flagged",
+        "reviewed": false,
+        "reviewer_agreed": null
       },
       {
         "index": 61,
         "text": "（二）乙方应当向甲方出示身份证明。",
-        "is_risk": true,
-        "level": "低",
-        "risk_type": "个人信息",
+        "is_risk": false,
+        "level": "无",
+        "risk_type": "",
         "rule_id": "",
         "annotator_note": "承租人应出示身份证明",
-        "sampled_by": "random"
+        "sampled_by": "random",
+        "reviewed": true,
+        "reviewer_agreed": false
       },
       {
         "index": 62,
@@ -3251,7 +3925,9 @@
         "risk_type": "",
         "rule_id": "",
         "annotator_note": "",
-        "sampled_by": "flagged"
+        "sampled_by": "flagged",
+        "reviewed": false,
+        "reviewer_agreed": null
       },
       {
         "index": 63,
@@ -3261,7 +3937,9 @@
         "risk_type": "",
         "rule_id": "",
         "annotator_note": "",
-        "sampled_by": "flagged"
+        "sampled_by": "flagged",
+        "reviewed": false,
+        "reviewer_agreed": null
       },
       {
         "index": 65,
@@ -3271,7 +3949,9 @@
         "risk_type": "",
         "rule_id": "",
         "annotator_note": "",
-        "sampled_by": "flagged"
+        "sampled_by": "flagged",
+        "reviewed": false,
+        "reviewer_agreed": null
       },
       {
         "index": 69,
@@ -3281,7 +3961,9 @@
         "risk_type": "",
         "rule_id": "",
         "annotator_note": "",
-        "sampled_by": "flagged"
+        "sampled_by": "flagged",
+        "reviewed": false,
+        "reviewer_agreed": null
       },
       {
         "index": 70,
@@ -3291,7 +3973,9 @@
         "risk_type": "",
         "rule_id": "",
         "annotator_note": "",
-        "sampled_by": "flagged"
+        "sampled_by": "flagged",
+        "reviewed": false,
+        "reviewer_agreed": null
       },
       {
         "index": 71,
@@ -3301,7 +3985,9 @@
         "risk_type": "格式条款",
         "rule_id": "",
         "annotator_note": "逾期未腾退时出租人可自行收回并处置屋内物品",
-        "sampled_by": "flagged"
+        "sampled_by": "flagged",
+        "reviewed": true,
+        "reviewer_agreed": true
       },
       {
         "index": 72,
@@ -3311,7 +3997,9 @@
         "risk_type": "",
         "rule_id": "",
         "annotator_note": "",
-        "sampled_by": "flagged"
+        "sampled_by": "flagged",
+        "reviewed": false,
+        "reviewer_agreed": null
       },
       {
         "index": 73,
@@ -3321,7 +4009,9 @@
         "risk_type": "",
         "rule_id": "",
         "annotator_note": "",
-        "sampled_by": "flagged"
+        "sampled_by": "flagged",
+        "reviewed": false,
+        "reviewer_agreed": null
       },
       {
         "index": 74,
@@ -3331,7 +4021,9 @@
         "risk_type": "",
         "rule_id": "",
         "annotator_note": "",
-        "sampled_by": "flagged"
+        "sampled_by": "flagged",
+        "reviewed": false,
+        "reviewer_agreed": null
       },
       {
         "index": 82,
@@ -3341,7 +4033,9 @@
         "risk_type": "",
         "rule_id": "",
         "annotator_note": "",
-        "sampled_by": "flagged"
+        "sampled_by": "flagged",
+        "reviewed": false,
+        "reviewer_agreed": null
       },
       {
         "index": 84,
@@ -3351,12 +4045,20 @@
         "risk_type": "格式条款",
         "rule_id": "",
         "annotator_note": "未及时告知变更视为有效送达",
-        "sampled_by": "flagged"
+        "sampled_by": "flagged",
+        "reviewed": true,
+        "reviewer_agreed": true
       }
     ],
     "annotation": {
-      "method": "AI 预标注（助手）+ 人工复核待确认",
+      "method": "AI 预标注（助手）+ AI 逐条复核 144/439 条（非人工金标）",
       "rubric": "data/evalset_real/ANNOTATION_RUBRIC.md"
+    },
+    "review": {
+      "reviewed": 4,
+      "agreed": 2,
+      "total": 41,
+      "method": "AI 预标注 + 逐条复核（同意/改判）"
     }
   },
   "real_rent_02.docx": {
@@ -3381,7 +4083,9 @@
         "risk_type": "",
         "rule_id": "",
         "annotator_note": "",
-        "sampled_by": "random"
+        "sampled_by": "random",
+        "reviewed": false,
+        "reviewer_agreed": null
       },
       {
         "index": 5,
@@ -3391,7 +4095,9 @@
         "risk_type": "",
         "rule_id": "",
         "annotator_note": "",
-        "sampled_by": "random"
+        "sampled_by": "random",
+        "reviewed": false,
+        "reviewer_agreed": null
       },
       {
         "index": 6,
@@ -3401,7 +4107,9 @@
         "risk_type": "",
         "rule_id": "",
         "annotator_note": "",
-        "sampled_by": "flagged"
+        "sampled_by": "flagged",
+        "reviewed": false,
+        "reviewer_agreed": null
       },
       {
         "index": 7,
@@ -3411,7 +4119,9 @@
         "risk_type": "",
         "rule_id": "",
         "annotator_note": "",
-        "sampled_by": "random"
+        "sampled_by": "random",
+        "reviewed": false,
+        "reviewer_agreed": null
       },
       {
         "index": 8,
@@ -3421,7 +4131,9 @@
         "risk_type": "",
         "rule_id": "",
         "annotator_note": "",
-        "sampled_by": "flagged"
+        "sampled_by": "flagged",
+        "reviewed": false,
+        "reviewer_agreed": null
       },
       {
         "index": 9,
@@ -3431,7 +4143,9 @@
         "risk_type": "",
         "rule_id": "",
         "annotator_note": "",
-        "sampled_by": "random"
+        "sampled_by": "random",
+        "reviewed": false,
+        "reviewer_agreed": null
       },
       {
         "index": 10,
@@ -3441,7 +4155,9 @@
         "risk_type": "",
         "rule_id": "",
         "annotator_note": "",
-        "sampled_by": "random"
+        "sampled_by": "random",
+        "reviewed": false,
+        "reviewer_agreed": null
       },
       {
         "index": 11,
@@ -3451,7 +4167,9 @@
         "risk_type": "",
         "rule_id": "",
         "annotator_note": "",
-        "sampled_by": "flagged"
+        "sampled_by": "flagged",
+        "reviewed": false,
+        "reviewer_agreed": null
       },
       {
         "index": 12,
@@ -3461,7 +4179,9 @@
         "risk_type": "",
         "rule_id": "",
         "annotator_note": "",
-        "sampled_by": "flagged"
+        "sampled_by": "flagged",
+        "reviewed": false,
+        "reviewer_agreed": null
       },
       {
         "index": 14,
@@ -3471,7 +4191,9 @@
         "risk_type": "",
         "rule_id": "",
         "annotator_note": "",
-        "sampled_by": "flagged"
+        "sampled_by": "flagged",
+        "reviewed": false,
+        "reviewer_agreed": null
       },
       {
         "index": 15,
@@ -3481,7 +4203,9 @@
         "risk_type": "违约金",
         "rule_id": "",
         "annotator_note": "滞纳金按日千分之二，年化约73%",
-        "sampled_by": "flagged"
+        "sampled_by": "flagged",
+        "reviewed": true,
+        "reviewer_agreed": true
       },
       {
         "index": 17,
@@ -3491,7 +4215,9 @@
         "risk_type": "",
         "rule_id": "",
         "annotator_note": "",
-        "sampled_by": "flagged"
+        "sampled_by": "flagged",
+        "reviewed": false,
+        "reviewer_agreed": null
       },
       {
         "index": 19,
@@ -3501,12 +4227,20 @@
         "risk_type": "",
         "rule_id": "",
         "annotator_note": "",
-        "sampled_by": "flagged"
+        "sampled_by": "flagged",
+        "reviewed": false,
+        "reviewer_agreed": null
       }
     ],
     "annotation": {
-      "method": "AI 预标注（助手）+ 人工复核待确认",
+      "method": "AI 预标注（助手）+ AI 逐条复核 144/439 条（非人工金标）",
       "rubric": "data/evalset_real/ANNOTATION_RUBRIC.md"
+    },
+    "review": {
+      "reviewed": 1,
+      "agreed": 1,
+      "total": 13,
+      "method": "AI 预标注 + 逐条复核（同意/改判）"
     }
   },
   "real_rent_03.docx": {
@@ -3531,7 +4265,9 @@
         "risk_type": "",
         "rule_id": "",
         "annotator_note": "",
-        "sampled_by": "random"
+        "sampled_by": "random",
+        "reviewed": false,
+        "reviewer_agreed": null
       },
       {
         "index": 1,
@@ -3541,7 +4277,9 @@
         "risk_type": "",
         "rule_id": "",
         "annotator_note": "",
-        "sampled_by": "random"
+        "sampled_by": "random",
+        "reviewed": false,
+        "reviewer_agreed": null
       },
       {
         "index": 6,
@@ -3551,7 +4289,9 @@
         "risk_type": "",
         "rule_id": "",
         "annotator_note": "",
-        "sampled_by": "random"
+        "sampled_by": "random",
+        "reviewed": false,
+        "reviewer_agreed": null
       },
       {
         "index": 7,
@@ -3561,7 +4301,9 @@
         "risk_type": "",
         "rule_id": "",
         "annotator_note": "",
-        "sampled_by": "flagged"
+        "sampled_by": "flagged",
+        "reviewed": false,
+        "reviewer_agreed": null
       },
       {
         "index": 8,
@@ -3571,7 +4313,9 @@
         "risk_type": "",
         "rule_id": "",
         "annotator_note": "",
-        "sampled_by": "flagged"
+        "sampled_by": "flagged",
+        "reviewed": false,
+        "reviewer_agreed": null
       },
       {
         "index": 9,
@@ -3581,7 +4325,9 @@
         "risk_type": "",
         "rule_id": "",
         "annotator_note": "",
-        "sampled_by": "flagged"
+        "sampled_by": "flagged",
+        "reviewed": false,
+        "reviewer_agreed": null
       },
       {
         "index": 10,
@@ -3591,7 +4337,9 @@
         "risk_type": "",
         "rule_id": "",
         "annotator_note": "",
-        "sampled_by": "flagged"
+        "sampled_by": "flagged",
+        "reviewed": false,
+        "reviewer_agreed": null
       },
       {
         "index": 11,
@@ -3601,7 +4349,9 @@
         "risk_type": "",
         "rule_id": "",
         "annotator_note": "",
-        "sampled_by": "random"
+        "sampled_by": "random",
+        "reviewed": false,
+        "reviewer_agreed": null
       },
       {
         "index": 12,
@@ -3611,7 +4361,9 @@
         "risk_type": "",
         "rule_id": "",
         "annotator_note": "",
-        "sampled_by": "flagged"
+        "sampled_by": "flagged",
+        "reviewed": false,
+        "reviewer_agreed": null
       },
       {
         "index": 13,
@@ -3621,7 +4373,9 @@
         "risk_type": "",
         "rule_id": "",
         "annotator_note": "",
-        "sampled_by": "random"
+        "sampled_by": "random",
+        "reviewed": false,
+        "reviewer_agreed": null
       },
       {
         "index": 15,
@@ -3631,12 +4385,20 @@
         "risk_type": "",
         "rule_id": "",
         "annotator_note": "",
-        "sampled_by": "flagged"
+        "sampled_by": "flagged",
+        "reviewed": false,
+        "reviewer_agreed": null
       }
     ],
     "annotation": {
-      "method": "AI 预标注（助手）+ 人工复核待确认",
+      "method": "AI 预标注（助手）+ AI 逐条复核 144/439 条（非人工金标）",
       "rubric": "data/evalset_real/ANNOTATION_RUBRIC.md"
+    },
+    "review": {
+      "reviewed": 0,
+      "agreed": 0,
+      "total": 11,
+      "method": "AI 预标注 + 逐条复核（同意/改判）"
     }
   },
   "real_rent_04.docx": {
@@ -3661,7 +4423,9 @@
         "risk_type": "",
         "rule_id": "",
         "annotator_note": "",
-        "sampled_by": "random"
+        "sampled_by": "random",
+        "reviewed": false,
+        "reviewer_agreed": null
       },
       {
         "index": 5,
@@ -3671,7 +4435,9 @@
         "risk_type": "",
         "rule_id": "",
         "annotator_note": "",
-        "sampled_by": "flagged"
+        "sampled_by": "flagged",
+        "reviewed": false,
+        "reviewer_agreed": null
       },
       {
         "index": 6,
@@ -3681,7 +4447,9 @@
         "risk_type": "",
         "rule_id": "",
         "annotator_note": "",
-        "sampled_by": "random"
+        "sampled_by": "random",
+        "reviewed": false,
+        "reviewer_agreed": null
       },
       {
         "index": 7,
@@ -3691,7 +4459,9 @@
         "risk_type": "",
         "rule_id": "",
         "annotator_note": "",
-        "sampled_by": "flagged"
+        "sampled_by": "flagged",
+        "reviewed": false,
+        "reviewer_agreed": null
       },
       {
         "index": 8,
@@ -3701,7 +4471,9 @@
         "risk_type": "费用",
         "rule_id": "",
         "annotator_note": "维修费用承担方留空，责任不清",
-        "sampled_by": "random"
+        "sampled_by": "random",
+        "reviewed": true,
+        "reviewer_agreed": true
       },
       {
         "index": 10,
@@ -3711,7 +4483,9 @@
         "risk_type": "",
         "rule_id": "",
         "annotator_note": "",
-        "sampled_by": "flagged"
+        "sampled_by": "flagged",
+        "reviewed": false,
+        "reviewer_agreed": null
       },
       {
         "index": 11,
@@ -3721,7 +4495,9 @@
         "risk_type": "",
         "rule_id": "",
         "annotator_note": "",
-        "sampled_by": "flagged"
+        "sampled_by": "flagged",
+        "reviewed": false,
+        "reviewer_agreed": null
       },
       {
         "index": 15,
@@ -3731,7 +4507,9 @@
         "risk_type": "",
         "rule_id": "",
         "annotator_note": "",
-        "sampled_by": "flagged"
+        "sampled_by": "flagged",
+        "reviewed": false,
+        "reviewer_agreed": null
       },
       {
         "index": 16,
@@ -3741,7 +4519,9 @@
         "risk_type": "",
         "rule_id": "",
         "annotator_note": "",
-        "sampled_by": "flagged"
+        "sampled_by": "flagged",
+        "reviewed": false,
+        "reviewer_agreed": null
       },
       {
         "index": 19,
@@ -3751,7 +4531,9 @@
         "risk_type": "",
         "rule_id": "",
         "annotator_note": "",
-        "sampled_by": "random"
+        "sampled_by": "random",
+        "reviewed": false,
+        "reviewer_agreed": null
       },
       {
         "index": 21,
@@ -3761,7 +4543,9 @@
         "risk_type": "格式条款",
         "rule_id": "",
         "annotator_note": "援引已废止的《合同法》",
-        "sampled_by": "random"
+        "sampled_by": "random",
+        "reviewed": true,
+        "reviewer_agreed": true
       },
       {
         "index": 22,
@@ -3771,12 +4555,20 @@
         "risk_type": "",
         "rule_id": "",
         "annotator_note": "",
-        "sampled_by": "flagged"
+        "sampled_by": "flagged",
+        "reviewed": false,
+        "reviewer_agreed": null
       }
     ],
     "annotation": {
-      "method": "AI 预标注（助手）+ 人工复核待确认",
+      "method": "AI 预标注（助手）+ AI 逐条复核 144/439 条（非人工金标）",
       "rubric": "data/evalset_real/ANNOTATION_RUBRIC.md"
+    },
+    "review": {
+      "reviewed": 2,
+      "agreed": 2,
+      "total": 12,
+      "method": "AI 预标注 + 逐条复核（同意/改判）"
     }
   },
   "real_rent_05.docx": {
@@ -3801,7 +4593,9 @@
         "risk_type": "",
         "rule_id": "",
         "annotator_note": "",
-        "sampled_by": "flagged"
+        "sampled_by": "flagged",
+        "reviewed": false,
+        "reviewer_agreed": null
       },
       {
         "index": 7,
@@ -3811,7 +4605,9 @@
         "risk_type": "",
         "rule_id": "",
         "annotator_note": "",
-        "sampled_by": "random"
+        "sampled_by": "random",
+        "reviewed": false,
+        "reviewer_agreed": null
       },
       {
         "index": 9,
@@ -3821,7 +4617,9 @@
         "risk_type": "",
         "rule_id": "",
         "annotator_note": "",
-        "sampled_by": "flagged"
+        "sampled_by": "flagged",
+        "reviewed": false,
+        "reviewer_agreed": null
       },
       {
         "index": 12,
@@ -3831,7 +4629,9 @@
         "risk_type": "",
         "rule_id": "",
         "annotator_note": "",
-        "sampled_by": "flagged"
+        "sampled_by": "flagged",
+        "reviewed": false,
+        "reviewer_agreed": null
       },
       {
         "index": 13,
@@ -3841,7 +4641,9 @@
         "risk_type": "",
         "rule_id": "",
         "annotator_note": "",
-        "sampled_by": "flagged"
+        "sampled_by": "flagged",
+        "reviewed": false,
+        "reviewer_agreed": null
       },
       {
         "index": 16,
@@ -3851,7 +4653,9 @@
         "risk_type": "格式条款",
         "rule_id": "",
         "annotator_note": "返还后遗留物品视为放弃所有权，出租人可自行处置",
-        "sampled_by": "flagged"
+        "sampled_by": "flagged",
+        "reviewed": true,
+        "reviewer_agreed": true
       },
       {
         "index": 19,
@@ -3861,7 +4665,9 @@
         "risk_type": "",
         "rule_id": "",
         "annotator_note": "",
-        "sampled_by": "random"
+        "sampled_by": "random",
+        "reviewed": false,
+        "reviewer_agreed": null
       },
       {
         "index": 20,
@@ -3871,7 +4677,9 @@
         "risk_type": "",
         "rule_id": "",
         "annotator_note": "",
-        "sampled_by": "random"
+        "sampled_by": "random",
+        "reviewed": false,
+        "reviewer_agreed": null
       },
       {
         "index": 24,
@@ -3881,7 +4689,9 @@
         "risk_type": "",
         "rule_id": "",
         "annotator_note": "",
-        "sampled_by": "flagged"
+        "sampled_by": "flagged",
+        "reviewed": false,
+        "reviewer_agreed": null
       },
       {
         "index": 25,
@@ -3891,7 +4701,9 @@
         "risk_type": "",
         "rule_id": "",
         "annotator_note": "",
-        "sampled_by": "flagged"
+        "sampled_by": "flagged",
+        "reviewed": false,
+        "reviewer_agreed": null
       },
       {
         "index": 26,
@@ -3901,7 +4713,9 @@
         "risk_type": "",
         "rule_id": "",
         "annotator_note": "",
-        "sampled_by": "flagged"
+        "sampled_by": "flagged",
+        "reviewed": false,
+        "reviewer_agreed": null
       },
       {
         "index": 30,
@@ -3911,7 +4725,9 @@
         "risk_type": "",
         "rule_id": "",
         "annotator_note": "",
-        "sampled_by": "flagged"
+        "sampled_by": "flagged",
+        "reviewed": false,
+        "reviewer_agreed": null
       },
       {
         "index": 31,
@@ -3921,7 +4737,9 @@
         "risk_type": "",
         "rule_id": "",
         "annotator_note": "",
-        "sampled_by": "flagged"
+        "sampled_by": "flagged",
+        "reviewed": false,
+        "reviewer_agreed": null
       },
       {
         "index": 34,
@@ -3931,7 +4749,9 @@
         "risk_type": "",
         "rule_id": "",
         "annotator_note": "",
-        "sampled_by": "flagged"
+        "sampled_by": "flagged",
+        "reviewed": false,
+        "reviewer_agreed": null
       },
       {
         "index": 35,
@@ -3941,7 +4761,9 @@
         "risk_type": "",
         "rule_id": "",
         "annotator_note": "",
-        "sampled_by": "flagged"
+        "sampled_by": "flagged",
+        "reviewed": false,
+        "reviewer_agreed": null
       },
       {
         "index": 39,
@@ -3951,7 +4773,9 @@
         "risk_type": "格式条款",
         "rule_id": "",
         "annotator_note": "约定地址即视为送达",
-        "sampled_by": "flagged"
+        "sampled_by": "flagged",
+        "reviewed": true,
+        "reviewer_agreed": true
       },
       {
         "index": 40,
@@ -3961,7 +4785,9 @@
         "risk_type": "",
         "rule_id": "",
         "annotator_note": "",
-        "sampled_by": "random"
+        "sampled_by": "random",
+        "reviewed": false,
+        "reviewer_agreed": null
       },
       {
         "index": 43,
@@ -3971,7 +4797,9 @@
         "risk_type": "",
         "rule_id": "",
         "annotator_note": "",
-        "sampled_by": "random"
+        "sampled_by": "random",
+        "reviewed": false,
+        "reviewer_agreed": null
       },
       {
         "index": 46,
@@ -3981,12 +4809,20 @@
         "risk_type": "",
         "rule_id": "",
         "annotator_note": "",
-        "sampled_by": "flagged"
+        "sampled_by": "flagged",
+        "reviewed": false,
+        "reviewer_agreed": null
       }
     ],
     "annotation": {
-      "method": "AI 预标注（助手）+ 人工复核待确认",
+      "method": "AI 预标注（助手）+ AI 逐条复核 144/439 条（非人工金标）",
       "rubric": "data/evalset_real/ANNOTATION_RUBRIC.md"
+    },
+    "review": {
+      "reviewed": 2,
+      "agreed": 2,
+      "total": 19,
+      "method": "AI 预标注 + 逐条复核（同意/改判）"
     }
   },
   "real_rent_06.docx": {
@@ -4011,7 +4847,9 @@
         "risk_type": "",
         "rule_id": "",
         "annotator_note": "",
-        "sampled_by": "flagged"
+        "sampled_by": "flagged",
+        "reviewed": false,
+        "reviewer_agreed": null
       },
       {
         "index": 5,
@@ -4021,7 +4859,9 @@
         "risk_type": "",
         "rule_id": "",
         "annotator_note": "",
-        "sampled_by": "flagged"
+        "sampled_by": "flagged",
+        "reviewed": false,
+        "reviewer_agreed": null
       },
       {
         "index": 9,
@@ -4031,7 +4871,9 @@
         "risk_type": "个人信息",
         "rule_id": "",
         "annotator_note": "收集实际居住人信息",
-        "sampled_by": "flagged"
+        "sampled_by": "flagged",
+        "reviewed": true,
+        "reviewer_agreed": true
       },
       {
         "index": 10,
@@ -4041,7 +4883,9 @@
         "risk_type": "",
         "rule_id": "",
         "annotator_note": "",
-        "sampled_by": "flagged"
+        "sampled_by": "flagged",
+        "reviewed": false,
+        "reviewer_agreed": null
       },
       {
         "index": 14,
@@ -4051,7 +4895,9 @@
         "risk_type": "",
         "rule_id": "",
         "annotator_note": "",
-        "sampled_by": "flagged"
+        "sampled_by": "flagged",
+        "reviewed": false,
+        "reviewer_agreed": null
       },
       {
         "index": 15,
@@ -4061,7 +4907,9 @@
         "risk_type": "",
         "rule_id": "",
         "annotator_note": "",
-        "sampled_by": "flagged"
+        "sampled_by": "flagged",
+        "reviewed": false,
+        "reviewer_agreed": null
       },
       {
         "index": 16,
@@ -4071,7 +4919,9 @@
         "risk_type": "",
         "rule_id": "",
         "annotator_note": "",
-        "sampled_by": "flagged"
+        "sampled_by": "flagged",
+        "reviewed": false,
+        "reviewer_agreed": null
       },
       {
         "index": 17,
@@ -4081,7 +4931,9 @@
         "risk_type": "",
         "rule_id": "",
         "annotator_note": "",
-        "sampled_by": "flagged"
+        "sampled_by": "flagged",
+        "reviewed": false,
+        "reviewer_agreed": null
       },
       {
         "index": 19,
@@ -4091,7 +4943,9 @@
         "risk_type": "",
         "rule_id": "",
         "annotator_note": "",
-        "sampled_by": "random"
+        "sampled_by": "random",
+        "reviewed": false,
+        "reviewer_agreed": null
       },
       {
         "index": 22,
@@ -4101,7 +4955,9 @@
         "risk_type": "隐私",
         "rule_id": "",
         "annotator_note": "出租人可定期检查房屋，隐私让渡",
-        "sampled_by": "flagged"
+        "sampled_by": "flagged",
+        "reviewed": true,
+        "reviewer_agreed": true
       },
       {
         "index": 23,
@@ -4111,7 +4967,9 @@
         "risk_type": "",
         "rule_id": "",
         "annotator_note": "",
-        "sampled_by": "flagged"
+        "sampled_by": "flagged",
+        "reviewed": false,
+        "reviewer_agreed": null
       },
       {
         "index": 24,
@@ -4121,7 +4979,9 @@
         "risk_type": "",
         "rule_id": "",
         "annotator_note": "",
-        "sampled_by": "flagged"
+        "sampled_by": "flagged",
+        "reviewed": false,
+        "reviewer_agreed": null
       },
       {
         "index": 26,
@@ -4131,7 +4991,9 @@
         "risk_type": "期限",
         "rule_id": "",
         "annotator_note": "优先购买权15日未回复视为放弃",
-        "sampled_by": "flagged"
+        "sampled_by": "flagged",
+        "reviewed": true,
+        "reviewer_agreed": true
       },
       {
         "index": 27,
@@ -4141,7 +5003,9 @@
         "risk_type": "",
         "rule_id": "",
         "annotator_note": "",
-        "sampled_by": "flagged"
+        "sampled_by": "flagged",
+        "reviewed": false,
+        "reviewer_agreed": null
       },
       {
         "index": 28,
@@ -4151,7 +5015,9 @@
         "risk_type": "",
         "rule_id": "",
         "annotator_note": "",
-        "sampled_by": "random"
+        "sampled_by": "random",
+        "reviewed": false,
+        "reviewer_agreed": null
       },
       {
         "index": 30,
@@ -4161,7 +5027,9 @@
         "risk_type": "",
         "rule_id": "",
         "annotator_note": "",
-        "sampled_by": "flagged"
+        "sampled_by": "flagged",
+        "reviewed": false,
+        "reviewer_agreed": null
       },
       {
         "index": 31,
@@ -4171,7 +5039,9 @@
         "risk_type": "",
         "rule_id": "",
         "annotator_note": "",
-        "sampled_by": "random"
+        "sampled_by": "random",
+        "reviewed": false,
+        "reviewer_agreed": null
       },
       {
         "index": 32,
@@ -4181,7 +5051,9 @@
         "risk_type": "",
         "rule_id": "",
         "annotator_note": "",
-        "sampled_by": "flagged"
+        "sampled_by": "flagged",
+        "reviewed": false,
+        "reviewer_agreed": null
       },
       {
         "index": 33,
@@ -4191,7 +5063,9 @@
         "risk_type": "",
         "rule_id": "",
         "annotator_note": "",
-        "sampled_by": "flagged"
+        "sampled_by": "flagged",
+        "reviewed": false,
+        "reviewer_agreed": null
       },
       {
         "index": 34,
@@ -4201,7 +5075,9 @@
         "risk_type": "",
         "rule_id": "",
         "annotator_note": "",
-        "sampled_by": "random"
+        "sampled_by": "random",
+        "reviewed": false,
+        "reviewer_agreed": null
       },
       {
         "index": 35,
@@ -4211,7 +5087,9 @@
         "risk_type": "",
         "rule_id": "",
         "annotator_note": "",
-        "sampled_by": "flagged"
+        "sampled_by": "flagged",
+        "reviewed": false,
+        "reviewer_agreed": null
       },
       {
         "index": 36,
@@ -4221,7 +5099,9 @@
         "risk_type": "",
         "rule_id": "",
         "annotator_note": "",
-        "sampled_by": "random"
+        "sampled_by": "random",
+        "reviewed": false,
+        "reviewer_agreed": null
       },
       {
         "index": 37,
@@ -4231,7 +5111,9 @@
         "risk_type": "",
         "rule_id": "",
         "annotator_note": "",
-        "sampled_by": "flagged"
+        "sampled_by": "flagged",
+        "reviewed": false,
+        "reviewer_agreed": null
       },
       {
         "index": 38,
@@ -4241,7 +5123,9 @@
         "risk_type": "",
         "rule_id": "",
         "annotator_note": "",
-        "sampled_by": "flagged"
+        "sampled_by": "flagged",
+        "reviewed": false,
+        "reviewer_agreed": null
       },
       {
         "index": 39,
@@ -4251,7 +5135,9 @@
         "risk_type": "",
         "rule_id": "",
         "annotator_note": "",
-        "sampled_by": "flagged"
+        "sampled_by": "flagged",
+        "reviewed": false,
+        "reviewer_agreed": null
       },
       {
         "index": 40,
@@ -4261,7 +5147,9 @@
         "risk_type": "",
         "rule_id": "",
         "annotator_note": "",
-        "sampled_by": "flagged"
+        "sampled_by": "flagged",
+        "reviewed": false,
+        "reviewer_agreed": null
       },
       {
         "index": 41,
@@ -4271,7 +5159,9 @@
         "risk_type": "",
         "rule_id": "",
         "annotator_note": "",
-        "sampled_by": "flagged"
+        "sampled_by": "flagged",
+        "reviewed": false,
+        "reviewer_agreed": null
       },
       {
         "index": 42,
@@ -4281,7 +5171,9 @@
         "risk_type": "",
         "rule_id": "",
         "annotator_note": "",
-        "sampled_by": "flagged"
+        "sampled_by": "flagged",
+        "reviewed": false,
+        "reviewer_agreed": null
       },
       {
         "index": 44,
@@ -4291,12 +5183,20 @@
         "risk_type": "格式条款",
         "rule_id": "",
         "annotator_note": "未通知变更视为有效送达",
-        "sampled_by": "flagged"
+        "sampled_by": "flagged",
+        "reviewed": true,
+        "reviewer_agreed": true
       }
     ],
     "annotation": {
-      "method": "AI 预标注（助手）+ 人工复核待确认",
+      "method": "AI 预标注（助手）+ AI 逐条复核 144/439 条（非人工金标）",
       "rubric": "data/evalset_real/ANNOTATION_RUBRIC.md"
+    },
+    "review": {
+      "reviewed": 4,
+      "agreed": 4,
+      "total": 29,
+      "method": "AI 预标注 + 逐条复核（同意/改判）"
     }
   },
   "real_rent_07.docx": {
@@ -4321,7 +5221,9 @@
         "risk_type": "",
         "rule_id": "",
         "annotator_note": "",
-        "sampled_by": "random"
+        "sampled_by": "random",
+        "reviewed": false,
+        "reviewer_agreed": null
       },
       {
         "index": 3,
@@ -4331,7 +5233,9 @@
         "risk_type": "",
         "rule_id": "",
         "annotator_note": "",
-        "sampled_by": "flagged"
+        "sampled_by": "flagged",
+        "reviewed": false,
+        "reviewer_agreed": null
       },
       {
         "index": 4,
@@ -4341,7 +5245,9 @@
         "risk_type": "费用",
         "rule_id": "",
         "annotator_note": "装修强制自行拆除，否则从租赁保证金扣除",
-        "sampled_by": "flagged"
+        "sampled_by": "flagged",
+        "reviewed": true,
+        "reviewer_agreed": true
       },
       {
         "index": 5,
@@ -4351,7 +5257,9 @@
         "risk_type": "",
         "rule_id": "",
         "annotator_note": "",
-        "sampled_by": "flagged"
+        "sampled_by": "flagged",
+        "reviewed": false,
+        "reviewer_agreed": null
       },
       {
         "index": 6,
@@ -4361,7 +5269,9 @@
         "risk_type": "费用",
         "rule_id": "",
         "annotator_note": "年租金预付且含税票据税费由乙方承担",
-        "sampled_by": "flagged"
+        "sampled_by": "flagged",
+        "reviewed": true,
+        "reviewer_agreed": true
       },
       {
         "index": 7,
@@ -4371,7 +5281,9 @@
         "risk_type": "",
         "rule_id": "",
         "annotator_note": "",
-        "sampled_by": "random"
+        "sampled_by": "random",
+        "reviewed": false,
+        "reviewer_agreed": null
       },
       {
         "index": 9,
@@ -4381,7 +5293,9 @@
         "risk_type": "格式条款",
         "rule_id": "",
         "annotator_note": "逾期未清理的遗留物品甲方可自行处置",
-        "sampled_by": "flagged"
+        "sampled_by": "flagged",
+        "reviewed": true,
+        "reviewer_agreed": true
       },
       {
         "index": 10,
@@ -4391,7 +5305,9 @@
         "risk_type": "费用",
         "rule_id": "",
         "annotator_note": "甲方新建投资与水电设施日常维修费转由乙方承担",
-        "sampled_by": "flagged"
+        "sampled_by": "flagged",
+        "reviewed": true,
+        "reviewer_agreed": true
       },
       {
         "index": 11,
@@ -4401,7 +5317,9 @@
         "risk_type": "免除",
         "rule_id": "",
         "annotator_note": "转租争议纠纷与甲方无关",
-        "sampled_by": "flagged"
+        "sampled_by": "flagged",
+        "reviewed": true,
+        "reviewer_agreed": true
       },
       {
         "index": 12,
@@ -4411,7 +5329,9 @@
         "risk_type": "",
         "rule_id": "",
         "annotator_note": "",
-        "sampled_by": "random"
+        "sampled_by": "random",
+        "reviewed": false,
+        "reviewer_agreed": null
       },
       {
         "index": 13,
@@ -4421,7 +5341,9 @@
         "risk_type": "免除",
         "rule_id": "",
         "annotator_note": "火灾盗窃等事故一律由乙方负全责",
-        "sampled_by": "random"
+        "sampled_by": "random",
+        "reviewed": true,
+        "reviewer_agreed": true
       },
       {
         "index": 14,
@@ -4431,12 +5353,20 @@
         "risk_type": "解除",
         "rule_id": "",
         "annotator_note": "拆迁时乙方须无条件交房，未约定补偿",
-        "sampled_by": "random"
+        "sampled_by": "random",
+        "reviewed": true,
+        "reviewer_agreed": true
       }
     ],
     "annotation": {
-      "method": "AI 预标注（助手）+ 人工复核待确认",
+      "method": "AI 预标注（助手）+ AI 逐条复核 144/439 条（非人工金标）",
       "rubric": "data/evalset_real/ANNOTATION_RUBRIC.md"
+    },
+    "review": {
+      "reviewed": 7,
+      "agreed": 7,
+      "total": 12,
+      "method": "AI 预标注 + 逐条复核（同意/改判）"
     }
   },
   "real_rent_08.docx": {
@@ -4461,7 +5391,9 @@
         "risk_type": "",
         "rule_id": "",
         "annotator_note": "",
-        "sampled_by": "random"
+        "sampled_by": "random",
+        "reviewed": false,
+        "reviewer_agreed": null
       },
       {
         "index": 3,
@@ -4471,7 +5403,9 @@
         "risk_type": "",
         "rule_id": "",
         "annotator_note": "",
-        "sampled_by": "random"
+        "sampled_by": "random",
+        "reviewed": false,
+        "reviewer_agreed": null
       },
       {
         "index": 5,
@@ -4481,7 +5415,9 @@
         "risk_type": "",
         "rule_id": "",
         "annotator_note": "",
-        "sampled_by": "flagged"
+        "sampled_by": "flagged",
+        "reviewed": false,
+        "reviewer_agreed": null
       },
       {
         "index": 6,
@@ -4491,7 +5427,9 @@
         "risk_type": "",
         "rule_id": "",
         "annotator_note": "",
-        "sampled_by": "random"
+        "sampled_by": "random",
+        "reviewed": false,
+        "reviewer_agreed": null
       },
       {
         "index": 7,
@@ -4501,7 +5439,9 @@
         "risk_type": "",
         "rule_id": "",
         "annotator_note": "",
-        "sampled_by": "random"
+        "sampled_by": "random",
+        "reviewed": false,
+        "reviewer_agreed": null
       },
       {
         "index": 9,
@@ -4511,7 +5451,9 @@
         "risk_type": "费用",
         "rule_id": "",
         "annotator_note": "水电燃气费由乙方承担并限7日缴清",
-        "sampled_by": "flagged"
+        "sampled_by": "flagged",
+        "reviewed": true,
+        "reviewer_agreed": true
       },
       {
         "index": 11,
@@ -4521,7 +5463,9 @@
         "risk_type": "",
         "rule_id": "",
         "annotator_note": "",
-        "sampled_by": "random"
+        "sampled_by": "random",
+        "reviewed": false,
+        "reviewer_agreed": null
       },
       {
         "index": 12,
@@ -4531,12 +5475,20 @@
         "risk_type": "费用",
         "rule_id": "",
         "annotator_note": "补充协议约定电费水费单价与宿舍免费用",
-        "sampled_by": "flagged"
+        "sampled_by": "flagged",
+        "reviewed": true,
+        "reviewer_agreed": true
       }
     ],
     "annotation": {
-      "method": "AI 预标注（助手）+ 人工复核待确认",
+      "method": "AI 预标注（助手）+ AI 逐条复核 144/439 条（非人工金标）",
       "rubric": "data/evalset_real/ANNOTATION_RUBRIC.md"
+    },
+    "review": {
+      "reviewed": 2,
+      "agreed": 2,
+      "total": 8,
+      "method": "AI 预标注 + 逐条复核（同意/改判）"
     }
   },
   "real_rent_10.docx": {
@@ -4561,7 +5513,9 @@
         "risk_type": "",
         "rule_id": "",
         "annotator_note": "",
-        "sampled_by": "flagged"
+        "sampled_by": "flagged",
+        "reviewed": false,
+        "reviewer_agreed": null
       },
       {
         "index": 3,
@@ -4571,7 +5525,9 @@
         "risk_type": "解除",
         "rule_id": "",
         "annotator_note": "乙方不得退租，限制解除权",
-        "sampled_by": "flagged"
+        "sampled_by": "flagged",
+        "reviewed": true,
+        "reviewer_agreed": true
       },
       {
         "index": 5,
@@ -4581,7 +5537,9 @@
         "risk_type": "",
         "rule_id": "",
         "annotator_note": "",
-        "sampled_by": "flagged"
+        "sampled_by": "flagged",
+        "reviewed": false,
+        "reviewer_agreed": null
       },
       {
         "index": 9,
@@ -4591,7 +5549,9 @@
         "risk_type": "",
         "rule_id": "",
         "annotator_note": "",
-        "sampled_by": "random"
+        "sampled_by": "random",
+        "reviewed": false,
+        "reviewer_agreed": null
       },
       {
         "index": 11,
@@ -4601,7 +5561,9 @@
         "risk_type": "",
         "rule_id": "",
         "annotator_note": "",
-        "sampled_by": "random"
+        "sampled_by": "random",
+        "reviewed": false,
+        "reviewer_agreed": null
       },
       {
         "index": 19,
@@ -4611,7 +5573,9 @@
         "risk_type": "费用",
         "rule_id": "",
         "annotator_note": "物业费单价与面积留空，由承租方另付",
-        "sampled_by": "flagged"
+        "sampled_by": "flagged",
+        "reviewed": true,
+        "reviewer_agreed": true
       },
       {
         "index": 23,
@@ -4621,17 +5585,21 @@
         "risk_type": "费用",
         "rule_id": "",
         "annotator_note": "保证金含半年租金，占用资金较大",
-        "sampled_by": "random"
+        "sampled_by": "random",
+        "reviewed": true,
+        "reviewer_agreed": true
       },
       {
         "index": 24,
         "text": "5.2乙方应于每季度的首月3号前向甲方支付租金，并由乙方汇至甲方指定的下列帐号：甲方开户行：【乙方姓名】开户名称：招商银行【地址】分行营业部帐号：662148655 46109666乙方逾期支付租金，应向甲方支付滞纳金，滞纳金金额为：拖欠天数乘以欠缴租金总额的王分之二。",
         "is_risk": true,
-        "level": "中",
+        "level": "低",
         "risk_type": "违约金",
         "rule_id": "",
         "annotator_note": "逾期滞纳金按日计，比例表述不清",
-        "sampled_by": "flagged"
+        "sampled_by": "flagged",
+        "reviewed": true,
+        "reviewer_agreed": false
       },
       {
         "index": 26,
@@ -4641,7 +5609,9 @@
         "risk_type": "",
         "rule_id": "",
         "annotator_note": "",
-        "sampled_by": "flagged"
+        "sampled_by": "flagged",
+        "reviewed": false,
+        "reviewer_agreed": null
       },
       {
         "index": 28,
@@ -4651,7 +5621,9 @@
         "risk_type": "",
         "rule_id": "",
         "annotator_note": "",
-        "sampled_by": "random"
+        "sampled_by": "random",
+        "reviewed": false,
+        "reviewer_agreed": null
       },
       {
         "index": 29,
@@ -4661,7 +5633,9 @@
         "risk_type": "",
         "rule_id": "",
         "annotator_note": "",
-        "sampled_by": "flagged"
+        "sampled_by": "flagged",
+        "reviewed": false,
+        "reviewer_agreed": null
       },
       {
         "index": 30,
@@ -4671,7 +5645,9 @@
         "risk_type": "",
         "rule_id": "",
         "annotator_note": "",
-        "sampled_by": "flagged"
+        "sampled_by": "flagged",
+        "reviewed": false,
+        "reviewer_agreed": null
       },
       {
         "index": 32,
@@ -4681,7 +5657,9 @@
         "risk_type": "",
         "rule_id": "",
         "annotator_note": "",
-        "sampled_by": "flagged"
+        "sampled_by": "flagged",
+        "reviewed": false,
+        "reviewer_agreed": null
       },
       {
         "index": 34,
@@ -4691,7 +5669,9 @@
         "risk_type": "格式条款",
         "rule_id": "",
         "annotator_note": "拒绝防火检查即可被解除合同",
-        "sampled_by": "flagged"
+        "sampled_by": "flagged",
+        "reviewed": true,
+        "reviewer_agreed": true
       },
       {
         "index": 36,
@@ -4701,7 +5681,9 @@
         "risk_type": "费用",
         "rule_id": "",
         "annotator_note": "强制乙方为租赁物投保，未投保则全部赔偿归乙方",
-        "sampled_by": "flagged"
+        "sampled_by": "flagged",
+        "reviewed": true,
+        "reviewer_agreed": true
       },
       {
         "index": 39,
@@ -4711,7 +5693,9 @@
         "risk_type": "",
         "rule_id": "",
         "annotator_note": "",
-        "sampled_by": "flagged"
+        "sampled_by": "flagged",
+        "reviewed": false,
+        "reviewer_agreed": null
       },
       {
         "index": 40,
@@ -4721,7 +5705,9 @@
         "risk_type": "",
         "rule_id": "",
         "annotator_note": "",
-        "sampled_by": "flagged"
+        "sampled_by": "flagged",
+        "reviewed": false,
+        "reviewer_agreed": null
       },
       {
         "index": 42,
@@ -4731,7 +5717,9 @@
         "risk_type": "",
         "rule_id": "",
         "annotator_note": "",
-        "sampled_by": "flagged"
+        "sampled_by": "flagged",
+        "reviewed": false,
+        "reviewer_agreed": null
       },
       {
         "index": 43,
@@ -4741,7 +5729,9 @@
         "risk_type": "",
         "rule_id": "",
         "annotator_note": "",
-        "sampled_by": "flagged"
+        "sampled_by": "flagged",
+        "reviewed": false,
+        "reviewer_agreed": null
       },
       {
         "index": 44,
@@ -4751,7 +5741,9 @@
         "risk_type": "",
         "rule_id": "",
         "annotator_note": "",
-        "sampled_by": "flagged"
+        "sampled_by": "flagged",
+        "reviewed": false,
+        "reviewer_agreed": null
       },
       {
         "index": 45,
@@ -4761,7 +5753,9 @@
         "risk_type": "",
         "rule_id": "",
         "annotator_note": "",
-        "sampled_by": "flagged"
+        "sampled_by": "flagged",
+        "reviewed": false,
+        "reviewer_agreed": null
       },
       {
         "index": 46,
@@ -4771,7 +5765,9 @@
         "risk_type": "解除",
         "rule_id": "",
         "annotator_note": "欠租1个月可停用设施，通知即自动终止",
-        "sampled_by": "flagged"
+        "sampled_by": "flagged",
+        "reviewed": true,
+        "reviewer_agreed": true
       },
       {
         "index": 47,
@@ -4781,7 +5777,9 @@
         "risk_type": "违约金",
         "rule_id": "",
         "annotator_note": "提前解约需提前6个月并付月租金三倍违约金",
-        "sampled_by": "flagged"
+        "sampled_by": "flagged",
+        "reviewed": true,
+        "reviewer_agreed": true
       },
       {
         "index": 48,
@@ -4791,7 +5789,9 @@
         "risk_type": "",
         "rule_id": "",
         "annotator_note": "",
-        "sampled_by": "random"
+        "sampled_by": "random",
+        "reviewed": false,
+        "reviewer_agreed": null
       },
       {
         "index": 49,
@@ -4801,7 +5801,9 @@
         "risk_type": "违约金",
         "rule_id": "",
         "annotator_note": "逾期不迁离加倍租金+每日1000元违约金+财物无条件归甲方",
-        "sampled_by": "flagged"
+        "sampled_by": "flagged",
+        "reviewed": true,
+        "reviewer_agreed": true
       },
       {
         "index": 50,
@@ -4811,7 +5813,9 @@
         "risk_type": "",
         "rule_id": "",
         "annotator_note": "",
-        "sampled_by": "flagged"
+        "sampled_by": "flagged",
+        "reviewed": false,
+        "reviewer_agreed": null
       },
       {
         "index": 53,
@@ -4821,7 +5825,9 @@
         "risk_type": "",
         "rule_id": "",
         "annotator_note": "",
-        "sampled_by": "flagged"
+        "sampled_by": "flagged",
+        "reviewed": false,
+        "reviewer_agreed": null
       },
       {
         "index": 55,
@@ -4831,7 +5837,9 @@
         "risk_type": "格式条款",
         "rule_id": "",
         "annotator_note": "挂号信10日即视为送达",
-        "sampled_by": "flagged"
+        "sampled_by": "flagged",
+        "reviewed": true,
+        "reviewer_agreed": true
       },
       {
         "index": 60,
@@ -4841,12 +5849,20 @@
         "risk_type": "",
         "rule_id": "",
         "annotator_note": "",
-        "sampled_by": "flagged"
+        "sampled_by": "flagged",
+        "reviewed": false,
+        "reviewer_agreed": null
       }
     ],
     "annotation": {
-      "method": "AI 预标注（助手）+ 人工复核待确认",
+      "method": "AI 预标注（助手）+ AI 逐条复核 144/439 条（非人工金标）",
       "rubric": "data/evalset_real/ANNOTATION_RUBRIC.md"
+    },
+    "review": {
+      "reviewed": 10,
+      "agreed": 9,
+      "total": 29,
+      "method": "AI 预标注 + 逐条复核（同意/改判）"
     }
   }
 }
