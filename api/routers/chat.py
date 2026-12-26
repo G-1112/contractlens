@@ -11,7 +11,7 @@ from __future__ import annotations
 from fastapi import APIRouter, HTTPException, Request
 
 from ..engine.chat_engine import ChatAgent
-from ..ratelimit import chat_limiter, client_ip
+from ..ratelimit import chat_limiter, client_ip, llm_budget
 from ..schemas import ChatRequest, ChatResponse
 from ..store import store
 
@@ -31,6 +31,14 @@ async def chat(req: ChatRequest, request: Request) -> ChatResponse:
             headers={"Retry-After": str(chat_limiter.retry_after(ip))},
         )
 
+    # LLM 日配额闸门（成本兜底）：与每分钟 IP 限流叠加，日调用量封顶
+    _ok, _remaining = llm_budget.allow()
+    if not _ok:
+        raise HTTPException(
+            status_code=429,
+            detail="今日演示调用额度已用尽，请稍后再试",
+        )
+
     question = (req.question or "").strip()
     if not question:
         raise HTTPException(status_code=400, detail="问题不能为空")
@@ -46,4 +54,10 @@ async def chat(req: ChatRequest, request: Request) -> ChatResponse:
     contract_type = report.contract_type if report else (doc.contract_type if doc else "rent")
 
     agent = ChatAgent()
-    return await agent.ask(question, clauses, report, contract_type)
+    # 多轮追问（第十九轮）：只保留最近 3 轮、单条截 500 字，防提示词膨胀
+    history = [
+        (t.q.strip()[:500], t.a.strip()[:500])
+        for t in (req.history or [])[-3:]
+        if t.q.strip() and t.a.strip()
+    ]
+    return await agent.ask(question, clauses, report, contract_type, history=history)

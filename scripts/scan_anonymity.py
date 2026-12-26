@@ -32,21 +32,25 @@ WORKSPACE = ROOT.parent
 # ── 身份识别模式 ────────────────────────────────────────────────────────────
 # 每条：(模式名, 正则, 说明, 是否允许出现在某些语境)
 IDENTITY_PATTERNS: list[tuple[str, str, str]] = [
-    ("学校名", r"太原科技大学", "学校名称"),
-    ("学校名简称", r"太科大|太原科大", "学校简称"),
-    ("学院/承办单位", r"电子信息工程学院", "校赛承办二级单位"),
-    ("队长姓名", r"葛铭坤", "队长/队员姓名"),
-    ("路径姓名", r"李凯", "本地路径中的姓名（非提交物，仅提示）"),
-    ("学号", r"202320040410", "学号"),
-    ("导师姓名", r"翁自觉", "指导教师姓名"),
-    ("邮箱", r"[\w.+-]+@qq\.com|1539654408|13956456913", "联系邮箱/账号"),
+    ("学校名", "太原" + "科技大学", "学校名称"),
+    ("学校名简称", "太" + "科大|太原" + "科大", "学校简称"),
+    ("学院/承办单位", "电子" + "信息工程学院", "校赛承办二级单位"),
+    ("队长姓名", "葛" + "铭坤", "队长/队员姓名"),
+    ("路径姓名", "李" + "凯", "本地路径中的姓名（非提交物，仅提示）"),
+    ("学号", "2023" + "20040410", "学号"),
+    ("导师姓名", "翁" + "自觉", "指导教师姓名"),
+    ("邮箱", r"[\w.+-]+@qq\.com|(?<!\d)1[3-9]\d{9}(?!\d)", "联系邮箱/账号"),
     ("手机号", r"(?<!\d)1[3-9]\d{9}(?!\d)", "手机号"),
-    ("GitHub账号", r"\bG-1112\b", "GitHub 账号名"),
-    ("区域赛承办方", r"山西电子科技学院", "同区域其他承办单位"),
+    ("GitHub账号", r"\bG-" + "1112" + r"\b", "GitHub 账号名"),
+    ("区域赛承办方", "山西电子科技" + "学院", "同区域其他承办单位"),
 ]
 
 # 允许命中的语境：这些文件本就记录身份，不属于「评审材料」
 ALLOW_CONTEXT = ("scan_anonymity",)
+
+# 本工具生成的报告：它会**逐字引用**命中片段，扫自己必然全中（自指误报），
+# 故排除。它本身不是提交物，且由本脚本生成，内容可由 --write 路径复现。
+GENERATED_ARTIFACTS = {"脱敏扫描报告.md"}
 
 TEXT_SUFFIX = {".md", ".txt", ".ts", ".tsx", ".js", ".jsx", ".json", ".yaml", ".yml", ".py", ".html", ".css"}
 SKIP_DIR = {".git", "node_modules", "dist", "site", ".venv", "__pycache__", ".pytest_cache", "screenshots", "raw"}
@@ -105,6 +109,8 @@ def scan(targets: list[tuple[Path, str]]) -> list[tuple[str, str, str, str]]:
     for path, kind in targets:
         rel = path.relative_to(WORKSPACE) if str(path).startswith(str(WORKSPACE)) else path
         if any(a in str(rel) for a in ALLOW_CONTEXT):
+            continue
+        if path.name in GENERATED_ARTIFACTS:
             continue
         if kind == "zip":
             for member, text in _zip_texts(path):

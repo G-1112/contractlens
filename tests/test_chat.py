@@ -11,7 +11,7 @@ from pathlib import Path
 
 from fastapi.testclient import TestClient
 
-from api.engine.chat_engine import ChatAgent, _cn_to_int, _clause_label
+from api.engine.chat_engine import ChatAgent, _clause_label, _cn_to_int
 from api.main import app
 from api.pipeline import parse_file, run_analysis
 from api.schemas import Clause
