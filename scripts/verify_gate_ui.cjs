@@ -7,7 +7,7 @@
 //   4. ?code=xxx 直链 → 跳过口令墙直达上传页（评审打开导出/分享链接的场景）
 //
 // 用法（项目根目录）：
-//   set NODE_PATH=C:\Users\gmk20\.workbuddy\binaries\node\workspace\node_modules
+//   set NODE_PATH=<HOME>\.workbuddy\binaries\node\workspace\node_modules
 //   node scripts/verify_gate_ui.cjs <base_url> <code>
 
 const { chromium } = require("playwright-core");

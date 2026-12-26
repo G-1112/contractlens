@@ -3,7 +3,7 @@
 //
 // 运行前提：目标站点可访问（本地 5173 或公网部署均可）
 // 用法（在项目根目录）：
-//   set NODE_PATH=C:\Users\gmk20\.workbuddy\binaries\node\workspace\node_modules
+//   set NODE_PATH=<HOME>\.workbuddy\binaries\node\workspace\node_modules
 //   node scripts/screenshot_chat.cjs
 //   node scripts/screenshot_chat.cjs https://contractlens-agent.app.workbuddy.host llm
 //
